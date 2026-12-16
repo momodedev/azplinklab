@@ -1,0 +1,363 @@
+{
+  "subscriptionId": "95642268-5116-484d-9b88-7dfce8c20ce4",
+  "location": "westus2",
+  "resourceGroupName": "rg-infra-winmig-apac-v-chengzhiz-poc",
+  "requiredProviders": [
+    "Microsoft.Resources",
+    "Microsoft.OffAzure",
+    "Microsoft.Migrate",
+    "Microsoft.MySQLDiscovery",
+    "Microsoft.DependencyMap",
+    "Microsoft.ApplicationMigration",
+    "Microsoft.Insights",
+    "Microsoft.KeyVault",
+    "Microsoft.HybridCompute",
+    "Microsoft.Storage",
+    "Microsoft.Network",
+    "Microsoft.GuestConfiguration",
+    "Microsoft.Compute",
+    "Microsoft.HybridConnectivity",
+    "Microsoft.RecoveryServices",
+    "Microsoft.DataReplication",
+    "Microsoft.AzureArcData"
+  ],
+  "requiredResourceTypes": [
+    "Microsoft.Network/privateEndpoints",
+    "Microsoft.Network/privateDnsZones",
+    "Microsoft.Network/dnsResolvers",
+    "Microsoft.Network/virtualNetworks",
+    "Microsoft.Compute/virtualMachines",
+    "Microsoft.Compute/disks",
+    "Microsoft.Storage/storageAccounts",
+    "Microsoft.KeyVault/vaults",
+    "Microsoft.RecoveryServices/vaults"
+  ],
+  "checkVmQuota": true,
+  "quotaWarnPercent": 80,
+  "quotaRequirements": [
+    {
+      "name": "Total Regional vCPUs",
+      "minimumHeadroom": 2
+    },
+    {
+      "name": "Standard DLSv5 Family vCPUs",
+      "minimumHeadroom": 2
+    }
+  ],
+  "requireRbacChecks": true,
+  "rbacChecks": [
+    {
+      "name": "Decide/Plan - generate key with private endpoint connectivity",
+      "scope": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc",
+      "requiredActions": [
+        "Microsoft.Resources/deployments/write",
+        "Microsoft.Network/privateEndpoints/write",
+        "Microsoft.Network/privateEndpoints/privateDnsZoneGroups/write",
+        "Microsoft.Network/virtualNetworks/subnets/join/action",
+        "Microsoft.Network/privateDnsZones/write",
+        "Microsoft.Network/privateDnsZones/A/write",
+        "Microsoft.Network/privateDnsZones/join/action",
+        "Microsoft.Network/privateDnsZones/virtualNetworkLinks/write",
+        "Microsoft.Network/virtualNetworks/join/action"
+      ],
+      "requiredDataActions": [],
+      "expectedRoleNames": [
+        "Owner",
+        "Contributor",
+        "Azure Migrate Owner",
+        "Azure Migrate Decide and Plan Expert"
+      ]
+    },
+    {
+      "name": "Private endpoint subnet join",
+      "scope": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-migrate-vnet/subnets/snet-private-endpoint",
+      "requiredActions": [
+        "Microsoft.Network/virtualNetworks/subnets/join/action"
+      ],
+      "requiredDataActions": [],
+      "expectedRoleNames": []
+    },
+    {
+      "name": "Execute - migrate servers into target resource group",
+      "scope": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc",
+      "requiredActions": [
+        "Microsoft.Resources/deployments/write",
+        "Microsoft.Compute/virtualMachines/write",
+        "Microsoft.Compute/disks/write",
+        "Microsoft.Network/networkInterfaces/write"
+      ],
+      "requiredDataActions": [],
+      "expectedRoleNames": [
+        "Owner",
+        "Contributor",
+        "Azure Migrate Owner",
+        "Azure Migrate Execute Expert"
+      ]
+    },
+    {
+      "name": "Azure Migrate role at project subscription",
+      "scope": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4",
+      "requiredActions": [],
+      "requiredDataActions": [],
+      "expectedRoleNames": [
+        "Owner",
+        "Azure Migrate Owner",
+        "Azure Migrate Decide and Plan Expert"
+      ]
+    }
+  ],
+  "dnsChecks": [
+    {
+      "fqdn": "034dafbf-b455-48b8-b7dc-6009bfbd7712-isv.myw.hub.privatelink.prod.migration.windowsazure.com",
+      "privateEndpointName": "mp669750pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.prod.migration.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.4"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "mp665518usa.blob.core.windows.net",
+      "privateEndpointName": "mp665518usa7010pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.blob.core.windows.net",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.5"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "3be8d29e351347dd888dcf1be9fb78b8-agent.myw.asm.privatelink.prod.migration.windowsazure.com",
+      "privateEndpointName": "applforplink660824project8940pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.prod.migration.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.6"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "mp661572kv.vault.azure.net",
+      "privateEndpointName": "mp661572kv6627pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.vaultcore.azure.net",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.7"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "5685023632935581021-asr-pod01-prot2.myw.privatelink.siterecovery.windowsazure.com",
+      "privateEndpointName": "applforplink660824vault1383pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.siterecovery.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.8"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "5685023632935581021-asr-pod01-rcm1.myw.privatelink.siterecovery.windowsazure.com",
+      "privateEndpointName": "applforplink660824vault1383pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.siterecovery.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.9"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "5685023632935581021-asr-pod01-id1.myw.privatelink.siterecovery.windowsazure.com",
+      "privateEndpointName": "applforplink660824vault1383pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.siterecovery.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.10"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "5685023632935581021-asr-pod01-tel1.myw.privatelink.siterecovery.windowsazure.com",
+      "privateEndpointName": "applforplink660824vault1383pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.siterecovery.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.11"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "5685023632935581021-asr-pod01-srs1.myw.privatelink.siterecovery.windowsazure.com",
+      "privateEndpointName": "applforplink660824vault1383pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.siterecovery.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.12"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "618f3161-af47-424b-9951-e8051548ef9a-agent.myw.disc.privatelink.prod.migration.windowsazure.com",
+      "privateEndpointName": "mp661572mastersite2025pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.prod.migration.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.13"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "2311903394040684851-asr-pod01-rcm1.twn.privatelink.siterecovery.windowsazure.com",
+      "privateEndpointName": "mp66-migratevault-74966661574pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.siterecovery.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.14"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "2311903394040684851-asr-pod01-id1.twn.privatelink.siterecovery.windowsazure.com",
+      "privateEndpointName": "mp66-migratevault-74966661574pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.siterecovery.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.15"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "2311903394040684851-asr-pod01-prot2.twn.privatelink.siterecovery.windowsazure.com",
+      "privateEndpointName": "mp66-migratevault-74966661574pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.siterecovery.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.16"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "2311903394040684851-asr-pod01-srs1.twn.privatelink.siterecovery.windowsazure.com",
+      "privateEndpointName": "mp66-migratevault-74966661574pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.siterecovery.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.17"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "2311903394040684851-asr-pod01-tel1.twn.privatelink.siterecovery.windowsazure.com",
+      "privateEndpointName": "mp66-migratevault-74966661574pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.siterecovery.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.18"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "491358a1-af77-43ce-9e53-56a8212a1df5-agent.cus.disc.privatelink.prod.migration.windowsazure.com",
+      "privateEndpointName": "mp66-migrab956mastersite-95642-rg-in-azmpe-snet--pe",
+      "privateEndpointResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "privateDnsZoneName": "privatelink.prod.migration.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-sim-onprem-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.19"
+      ],
+      "tcpPort": 443
+    },
+    {
+      "fqdn": "034dafbf-b455-48b8-b7dc-6009bfbd7712-isv.myw.hub.privatelink.prod.migration.windowsazure.com",
+      "dnsServer": "10.30.2.4",
+      "privateDnsZoneName": "privatelink.prod.migration.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-migrate-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.4"
+      ]
+    },
+    {
+      "fqdn": "3be8d29e351347dd888dcf1be9fb78b8-agent.myw.asm.privatelink.prod.migration.windowsazure.com",
+      "dnsServer": "10.30.2.4",
+      "privateDnsZoneName": "privatelink.prod.migration.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-migrate-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.6"
+      ]
+    },
+    {
+      "fqdn": "618f3161-af47-424b-9951-e8051548ef9a-agent.myw.disc.privatelink.prod.migration.windowsazure.com",
+      "dnsServer": "10.30.2.4",
+      "privateDnsZoneName": "privatelink.prod.migration.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-migrate-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.13"
+      ]
+    },
+    {
+      "fqdn": "5685023632935581021-asr-pod01-srs1.myw.privatelink.siterecovery.windowsazure.com",
+      "dnsServer": "10.30.2.4",
+      "privateDnsZoneName": "privatelink.siterecovery.windowsazure.com",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-migrate-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.12"
+      ]
+    },
+    {
+      "fqdn": "mp661572kv.vault.azure.net",
+      "dnsServer": "10.30.2.4",
+      "privateDnsZoneName": "privatelink.vaultcore.azure.net",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-migrate-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.7"
+      ]
+    },
+    {
+      "fqdn": "mp665518usa.blob.core.windows.net",
+      "dnsServer": "10.30.2.4",
+      "privateDnsZoneName": "privatelink.blob.core.windows.net",
+      "privateDnsZoneResourceGroup": "rg-infra-winmig-apac-v-chengzhiz-poc",
+      "queryVnetResourceId": "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.Network/virtualNetworks/azmpe-lab-migrate-vnet",
+      "expectedPrivateIps": [
+        "10.30.1.5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "subscriptionId": "00000000-0000-0000-0000-000000000000",
+  "location": "eastus",
+  "resourceGroupName": "rg-app-prod-eastus",
+  "requiredProviders": [
+    "Microsoft.Resources",
+    "Microsoft.Network",
+    "Microsoft.Compute",
+    "Microsoft.Storage"
+  ],
+  "requiredResourceTypes": [
+    "Microsoft.Network/privateEndpoints",
+    "Microsoft.Storage/storageAccounts"
+  ],
+  "checkVmQuota": true,
+  "quotaWarnPercent": 80,
+  "quotaRequirements": [
+    {
+      "name": "Total Regional vCPUs",
+      "minimumHeadroom": 20
+    },
+    {
+      "name": "Standard DSv5 Family vCPUs",
+      "minimumHeadroom": 8
+    }
+  ],
+  "template": {
+    "file": "./main.bicep",
+    "parametersFile": "./main.prod.bicepparam",
+    "runWhatIf": true,
+    "allowDeletes": false
+  },
+  "dnsChecks": [
+    {
+      "fqdn": "mystorageaccount.blob.core.windows.net",
+      "privateEndpointName": "pe-mystorageaccount-blob",
+      "privateEndpointResourceGroup": "rg-network-prod-eastus",
+      "privateDnsZoneName": "privatelink.blob.core.windows.net",
+      "privateDnsZoneResourceGroup": "rg-private-dns",
+      "recordSetName": "mystorageaccount",
+      "queryVnetResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-network-prod-eastus/providers/Microsoft.Network/virtualNetworks/vnet-app-prod-eastus",
+      "expectedPrivateIps": [],
+      "tcpPort": 443
+    }
+  ],
+  "requireRbacChecks": true,
+  "rbacChecks": [
+    {
+      "name": "Migration destination deployment permissions",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app-prod-eastus",
+      "requiredActions": [
+        "Microsoft.Resources/deployments/write",
+        "Microsoft.Compute/virtualMachines/write",
+        "Microsoft.Compute/disks/write",
+        "Microsoft.Network/networkInterfaces/write"
+      ],
+      "requiredDataActions": [],
+      "expectedRoleNames": []
+    },
+    {
+      "name": "Migration role at project subscription",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000",
+      "requiredActions": [],
+      "requiredDataActions": [],
+      "expectedRoleNames": [
+        "Azure Migrate Execute Expert"
+      ]
+    }
+  ]
+}
