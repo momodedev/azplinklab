@@ -1,0 +1,2892 @@
+User: #attachment:Pasted Image #attachment:Pasted Image 2 [CSC（中鋼）Azure Arc + Windows Server 2016 ESU + WSUS.docx](https://microsoftapc-my.sharepoint.com/:w:/g/personal/v-chengzhiz_microsoft_com/cQpOMLJW5m39SZNIHFdf6CpOEgUDxeHG69xdALHxDTz1u3n0Hw)
+
+According to the attached architecture diagram and linked design documents, to implement scripts to setup the experiment lab in Azure VM named m2, and do the experiments in the deploying experiment lab,  and make sure it work very well. Note: all scripts were save in folder ex2-arc. and Azure Subscription ID is 95642268-5116-484d-9b88-7dfce8c20ce4, and the resource group is rg-infra-winmig-apac-v-chengzhiz-poc. And those are very complex tasks.
+
+Copilot: Search Tools
+
+I’ll check the design document, the existing lab scripts, and the live state of `m2` before making changes. I’ll keep the new scripts in [ex2-arc]() and report which experiments actually pass.
+
+Read []()
+Completed with input: {
+  "path": "C:\\Users\\v-chengzhiz\\Documents\\GitHub\\azplinklab\\ex2-arc"
+}
+
+Ran terminal command: git --no-pager status --short; Get-Command az, pwsh, Get-AzVM, Get-AzContext -ErrorAction SilentlyContinue | Select-Object Name,Source; $PSVersionTable.PSVersion.ToString()
+
+Find files matching `**/{AGENTS.md,*Arc*,*CSC*,*.docx}`
+
+Listed 1 connector
+Completed with input: {
+  "query": "Microsoft 365"
+}
+
+Searched codebase for "ex1 nested Hyper-V remote lab deployment host Azure Run Command guest Windows image media unattend NAT PowerShell Direct", no results
+
+Search Tools
+
+Ran terminal command: az vm get-instance-view --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --resource-group rg-infra-winmig-apac-v-chengzhiz-poc --name m2 --query "{power:instanceView.statuses[-1].code,image:storageProfile.imageReference,security:securityProfile.securityType,size:hardwareProfile.vmSize,location:location}"; Get-Module -ListAvailable -Name Az.*,Pester,PowerShellGet,AzureRM* | Select-Object Name,Version; Get-Command python,winget,Install-Module -ErrorAction SilentlyContinue | Select-Object Name,Source; Test-Path 'C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\az.cmd'; Test-Path "$HOME\.azure\azureProfile.json"
+Tool execution failed with exit code 1
+
+Read [](), lines 1 to 135
+Completed with input: {
+  "path": "C:\\Users\\v-chengzhiz\\Documents\\GitHub\\azplinklab\\ex1\\README.md",
+  "view_range": [
+    1,
+    135
+  ]
+}
+
+Read [](), lines 1 to 180
+Completed with input: {
+  "path": "C:\\Users\\v-chengzhiz\\Documents\\GitHub\\azplinklab\\ex1\\Invoke-NestedLabRemote.ps1",
+  "view_range": [
+    1,
+    180
+  ]
+}
+
+Read [](), lines 1 to 180
+Completed with input: {
+  "path": "C:\\Users\\v-chengzhiz\\Documents\\GitHub\\azplinklab\\ex1\\02-New-LabWindowsVM.ps1",
+  "view_range": [
+    1,
+    180
+  ]
+}
+
+Read [](), lines 1 to 200
+Completed with input: {
+  "path": "C:\\Users\\v-chengzhiz\\Documents\\GitHub\\azplinklab\\ex1\\NestedLab.psm1",
+  "view_range": [
+    1,
+    200
+  ]
+}
+
+Read [](), lines 1 to 125
+Completed with input: {
+  "path": "C:\\Users\\v-chengzhiz\\Documents\\GitHub\\azplinklab\\ex1\\NestedLab.config.psd1",
+  "view_range": [
+    1,
+    125
+  ]
+}
+
+Opened [Browser]()
+
+Ran terminal command: Get-Module -ListAvailable -Name Az.*,Pester,PowerShellGet,AzureRM* | Select-Object Name,Version; Get-Command python,winget,Install-Module,pip,azd -ErrorAction SilentlyContinue | Select-Object Name,Source; Test-Path 'C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\az.cmd'; Test-Path "$HOME\.azure\azureProfile.json"; Test-Path 'C:\Program Files (x86)\Microsoft SDKs\Azure\CLI2\wbin\az.cmd'; Get-ChildItem -LiteralPath '.\ex2-arc' -Force; Get-ChildItem Env: | Where-Object Name -match '^AZURE_' | Select-Object Name
+
+session_store_sql
+Completed with input: {
+  "query": "SELECT s.id,s.summary FROM sessions s WHERE s.created_at >= now() - INTERVAL '7 days' AND s.repository = 'momodedev/azplinklab' ORDER BY s.updated_at DESC LIMIT 6",
+  "description": "Find recent lab sessions"
+}
+
+Read [](), lines 1 to 140
+Completed with input: {
+  "path": "C:\\Users\\v-chengzhiz\\Documents\\GitHub\\azplinklab\\ex1\\00-Test-HostPrerequisites.ps1",
+  "view_range": [
+    1,
+    140
+  ]
+}
+
+Read []()
+Completed with input: {
+  "path": "C:\\Users\\v-chengzhiz\\Documents\\GitHub\\azplinklab\\ex1\\templates\\unattend-ws2022.xml"
+}
+
+Search for `^(function .*Windows|function .*Direct|function .*Disk|function .*Guest|funct...`
+
+Searched the web for `Microsoft Learn Azure Arc extended security updates Windows Server 2016 avail...`
+Completed with input: {
+  "query": "Microsoft Learn Azure Arc extended security updates Windows Server 2016 availability ESU licensing 2027 azcmagent Windows Server 2016 prerequisites TLS SHA-2 evaluate ESU license profile API"
+}
+
+Ran terminal command: Get-Command python,winget,Install-Module -ErrorAction SilentlyContinue | Format-List Name,Source; Get-PSRepository | Select-Object Name,SourceLocation; Get-ChildItem -LiteralPath $env:LOCALAPPDATA\Programs -Name -ErrorAction SilentlyContinue | Where-Object { $_ -match 'azure|cli' }; Get-ChildItem -Path .\ex2-arc -Force; Test-Path "$env:USERPROFILE\.Azure\AzureRmContext.json"; [Environment]::Is64BitProcess
+
+Ran terminal command: curl.exe -IsSL --max-time 15 https://aka.ms/installazurecliwindowszip | Select-String 'HTTP/|^Content-Length:|^Location:'; curl.exe -IsSL --max-time 15 https://management.azure.com/ | Select-String 'HTTP/'
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/prepare-extended-se...](https://learn.microsoft.com/en-us/azure/azure-arc/servers/prepare-extended-security-updates)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/prepare-extended-security-updates",
+  "max_length": 9500
+}
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-connect](https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-connect)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-connect",
+  "max_length": 10500
+}
+
+Searched the web for `site:learn.microsoft.com Arc private link DNS zone his.arc.azure.com guestcon...`
+Completed with input: {
+  "query": "site:learn.microsoft.com Arc private link DNS zone his.arc.azure.com guestconfiguration.azconfig.io azcmagent check --enable-pls-check network Windows Azure Arc private endpoints"
+}
+
+Searched the web for `Microsoft Windows Server 2016 English evaluation media ISO SHA256 download.mi...`
+Completed with input: {
+  "query": "Microsoft Windows Server 2016 English evaluation media ISO SHA256 download.microsoft.com windows Server 2016 link evaluation 14393.0 x64 September 2016"
+}
+
+Connected Work IQ
+Completed with input: {
+  "connector": "workiqmcp",
+  "reason": "I can use Work IQ to read the linked CSC Word design, which otherwise opens to a Microsoft sign-in page."
+}
+
+Work IQ is connected; I’ll use it to check the CSC design before proceeding with the lab.
+
+User: <system_notification>
+Work IQ is now connected. If you have its tools now, continue with the previous request. Otherwise tell the user that its tools aren't available yet.
+</system_notification>
+
+Copilot: Search Tools
+
+ask
+Completed with input: {
+  "question": "Read ONLY the attached CSC（中鋼）Azure Arc + Windows Server 2016 ESU + WSUS design document. Summarize the concrete lab requirements in English with section references: host/guest sizing and OS, domain/IPs, network and private vs public, required implementation phases, exact experiments (include negative tests), validation commands, acceptance and evidence requirements, prerequisites and restrictions. Distinguish optional vs required. If not accessible say so and don't infer.",
+  "fileUrls": [
+    "https://microsoftapc-my.sharepoint.com/:w:/g/personal/v-chengzhiz_microsoft_com/cQpOMLJW5m39SZNIHFdf6CpOEgUDxeHG69xdALHxDTz1u3n0Hw"
+  ],
+  "timeZone": "America/Los_Angeles"
+}
+
+Ran terminal command: Get-Command az -All -ErrorAction SilentlyContinue | Format-List Source; Get-ChildItem -LiteralPath 'C:\Program Files' -Name | Where-Object { $_ -match 'Azure|PowerShell' }; Get-ChildItem -Path "$HOME\azure-cli*", "$HOME\Downloads\azure-cli*", "$HOME\AppData\Local\Microsoft\WinGet\Packages\Microsoft.AzureCLI*", "$HOME\bin\az*" -ErrorAction SilentlyContinue | Select-Object FullName; Get-ExecutionPolicy -List; winget --version
+
+Fetched [https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-windows?view=az...](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-windows?view=azure-cli-latest)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-windows?view=azure-cli-latest",
+  "max_length": 7000
+}
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-check](https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-check)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-check",
+  "max_length": 3400
+}
+
+Fetched [https://learn.microsoft.com/en-us/rest/api/hybridcompute/license-profiles/get...](https://learn.microsoft.com/en-us/rest/api/hybridcompute/license-profiles/get?view=rest-hybridcompute-2025-01-13)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/rest/api/hybridcompute/license-profiles/get?view=rest-hybridcompute-2025-01-13",
+  "max_length": 5900
+}
+
+session_store_sql
+Completed with input: {
+  "source": "local",
+  "query": "SELECT id,summary FROM sessions WHERE substr(created_at,1,10) >= date('now','-30 days') AND cwd LIKE '%azplinklab%' ORDER BY updated_at DESC LIMIT 6",
+  "description": "Locate prior m2 deployments"
+}
+
+Fetched [https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-windows?view=az...](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-windows?view=azure-cli-latest)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-windows?view=azure-cli-latest",
+  "start_index": 7000,
+  "max_length": 1900
+}
+
+Ran terminal command: curl.exe -IsSL --max-time 20 https://azcliprod.blob.core.windows.net/zip/azure-cli-2.94.1-x64.zip | Select-String 'HTTP/|^Content-Length:'; winget show --id Microsoft.AzureCLI --exact --source winget --disable-interactivity | Select-String 'Version:|Installer Url:|Installer SHA256:|No package|error|failed'
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/prerequisites](https://learn.microsoft.com/en-us/azure/azure-arc/servers/prerequisites)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/prerequisites",
+  "max_length": 7700
+}
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-requirements](https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-requirements)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-requirements",
+  "max_length": 6600
+}
+
+Ran terminal command: $page = Invoke-WebRequest -UseBasicParsing -Uri 'https://www.microsoft.com/en-us/evalcenter/download-windows-server-2016' -TimeoutSec 20; $page.Links | Where-Object href -Match 'fwlink' | Select-Object -ExpandProperty href -Unique | Select-Object -First 10
+
+Ran terminal command: $ErrorActionPreference='Stop'; $dir = Join-Path $env:LOCALAPPDATA 'Programs\AzureCLI-2.94.1'; if (Test-Path -LiteralPath $dir) { throw 'Target exists' }; $zip=Join-Path $env:TEMP ('arc-azurecli-'+[guid]::NewGuid()+'.zip'); try { curl.exe -fsSL --max-time 150 'https://azcliprod.blob.core.windows.net/zip/azure-cli-2.94.1-x64.zip' -o $zip; if ($LASTEXITCODE -ne 0 -or (Get-Item -LiteralPath $zip).Length -ne 92962713) {throw 'Azure CLI package download incomplete'}; Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory($zip,$dir); & "$dir\bin\az.cmd" account show --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --query state --output tsv } finally { if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip } }
+Tool execution failed with exit code 1
+
+Ran terminal command: curl.exe -IsSL --max-time 25 'https://go.microsoft.com/fwlink/p/?LinkID=2195174&clcid=0x409&culture=en-us&country=US' | Select-String 'HTTP/|^Content-Length:|^Location:|^Content-MD5:'; curl.exe -IsSL --max-time 25 'https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US' | Select-String 'HTTP/|^Content-Length:|^Location:'
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/prerequisites](https://learn.microsoft.com/en-us/azure/azure-arc/servers/prerequisites)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/prerequisites",
+  "start_index": 7850,
+  "max_length": 5400
+}
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-group-polic...](https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-group-policy-powershell)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-group-policy-powershell",
+  "max_length": 4200
+}
+
+Ran terminal command: Test-Path -LiteralPath "$env:LOCALAPPDATA\Programs\AzureCLI-2.94.1\bin\az.cmd"; Get-ChildItem -LiteralPath $env:TEMP -Filter 'arc-azurecli-*.zip' | Select-Object Name,Length; Test-Path "$HOME\.azure\azureProfile.json"; Get-Command -Name Get-AzAccessToken -ErrorAction SilentlyContinue | Select-Object Name,Source
+Tool execution failed with exit code 1
+
+Searched the web for `Windows_Server_2016_Datacenter_EVAL_en-us_14393_refresh.ISO SHA256 hash 69722...`
+Completed with input: {
+  "query": "Windows_Server_2016_Datacenter_EVAL_en-us_14393_refresh.ISO SHA256 hash 6972221440"
+}
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-show](https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-show)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-show",
+  "max_length": 4200
+}
+
+Ran terminal command: $ErrorActionPreference='Stop'; $dir = Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files'; if (-not (Test-Path -LiteralPath $dir)) {New-Item -ItemType Directory -Path $dir | Out-Null}; $zip=Join-Path $dir 'azure-cli-2.94.1-x64.zip'; if(Test-Path -LiteralPath $zip){throw 'Zip already present'}; curl.exe -fsSL --max-time 120 'https://azcliprod.blob.core.windows.net/zip/azure-cli-2.94.1-x64.zip' -o $zip; if ($LASTEXITCODE -ne 0) { throw 'Unable to download Microsoft Azure CLI' }; Get-Item -LiteralPath $zip | Select-Object Name,Length
+
+Searched the web for `"14393.0.161119-1705.RS1_REFRESH_SERVER_EVAL_X64FRE_EN-US.ISO" sha256 checksu...`
+Completed with input: {
+  "query": "\"14393.0.161119-1705.RS1_REFRESH_SERVER_EVAL_X64FRE_EN-US.ISO\" sha256 checksum packer server 2016"
+}
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-authentic...](https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-authentication)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-authentication",
+  "max_length": 4600
+}
+
+Ran terminal command: $ErrorActionPreference='Stop'; $files=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files'; $dir=Join-Path $files 'AzureCLI'; $zip=Join-Path $files 'azure-cli-2.94.1-x64.zip'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory($zip,$dir); Get-ChildItem -LiteralPath $dir -Name | Select-Object -First 6; if (Test-Path -LiteralPath "$dir\bin\az.cmd") {Remove-Item -LiteralPath $zip; & "$dir\bin\az.cmd" account show --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --query state --output tsv}
+Tool execution failed with exit code 1
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/private-link-security](https://learn.microsoft.com/en-us/azure/azure-arc/servers/private-link-security)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/private-link-security",
+  "max_length": 5100
+}
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent](https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent",
+  "max_length": 4700
+}
+
+[MCP task\: ask]() completed
+
+Read agent [MCP task\: ask]()
+Completed with input: {
+  "agent_id": "5e94eb7f-a3b1-4eb7-a16f-152c9f64b10f"
+}
+
+Search for `^#{1,5} |^\*\*|^\| (LAB|Test|Exp|Phase)`
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; & $cli vm get-instance-view --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --resource-group rg-infra-winmig-apac-v-chengzhiz-poc --name m2 --query 'instanceView.statuses[-1].code' -o tsv
+Tool execution failed with exit code 1
+
+Read [](), lines 23 to 122
+Completed with input: {
+  "path": "C:\\Users\\V-CHEN~1\\AppData\\Local\\Temp\\1798083923634-copilot-tool-output-4e149e371d5748c6b972c5e5988c33a8.txt",
+  "view_range": [
+    23,
+    122
+  ]
+}
+
+Read [](), lines 130 to 204
+Completed with input: {
+  "path": "C:\\Users\\V-CHEN~1\\AppData\\Local\\Temp\\1798083923634-copilot-tool-output-4e149e371d5748c6b972c5e5988c33a8.txt",
+  "view_range": [
+    130,
+    204
+  ]
+}
+
+Read [](), lines 237 to 345
+Completed with input: {
+  "path": "C:\\Users\\V-CHEN~1\\AppData\\Local\\Temp\\1798083923634-copilot-tool-output-4e149e371d5748c6b972c5e5988c33a8.txt",
+  "view_range": [
+    237,
+    345
+  ]
+}
+
+Search for `^#{1,5} [78]|^#{1,5} [9]|^#{1,5} 1[0-9]|^#### [78]\.`
+
+Read [](), lines 346 to 441
+Completed with input: {
+  "path": "C:\\Users\\V-CHEN~1\\AppData\\Local\\Temp\\1798083923634-copilot-tool-output-4e149e371d5748c6b972c5e5988c33a8.txt",
+  "view_range": [
+    346,
+    441
+  ]
+}
+
+Read [](), lines 442 to 501
+Completed with input: {
+  "path": "C:\\Users\\V-CHEN~1\\AppData\\Local\\Temp\\1798083923634-copilot-tool-output-4e149e371d5748c6b972c5e5988c33a8.txt",
+  "view_range": [
+    442,
+    501
+  ]
+}
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-group-polic...](https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-group-policy-powershell)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-group-policy-powershell",
+  "start_index": 3950,
+  "max_length": 7200
+}
+
+Ask User
+Completed with input: {
+  "message": "I retrieved the CSC design. Azure CLI reports “Please run 'az login'”, so I can’t inspect or deploy to m2 yet. To enable live work, run this in a separate PowerShell terminal on this computer and complete Microsoft sign-in (don’t paste credentials or codes here):\n\n& \"$HOME\\.copilot\\session-state\\e25e7416-3f55-468d-83f1-9042367fdd26\\files\\AzureCLI\\bin\\az.cmd\" login --output none\n\nThe existing ex1 runbook describes a Server 2019 host and an active InternalNAT. Windows supports only one WinNAT prefix. I’ll preserve ex1 and won't activate paid ESUs, grant roles or install updates without separate approval.",
+  "requestedSchema": {
+    "properties": {
+      "access": {
+        "type": "string",
+        "title": "Live Azure access",
+        "enum": [
+          "Signed in; inspect m2 and start it if needed (compute charges apply)",
+          "Implement and test locally for now",
+          "Inspect only, do not start m2"
+        ],
+        "default": "Implement and test locally for now"
+      },
+      "network": {
+        "type": "string",
+        "title": "If the existing InternalNAT is in use",
+        "enum": [
+          "Keep 10.77.0.0/24 using an isolated nested NAT gateway VM on InternalNAT",
+          "Use the existing subnet with unused IP addresses instead",
+          "Require the exact diagram and stop on conflict"
+        ],
+        "default": "Keep 10.77.0.0/24 using an isolated nested NAT gateway VM on InternalNAT"
+      }
+    }
+  }
+}
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; & $cli vm get-instance-view --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --resource-group rg-infra-winmig-apac-v-chengzhiz-poc --name m2 --query '{name:name,security:securityProfile.securityType,location:location,power:instanceView.statuses[-1].code,agent:instanceView.vmAgent.statuses[0].displayStatus,os:instanceView.osName,image:storageProfile.imageReference.sku,size:hardwareProfile.vmSize,disks:storageProfile.dataDisks[].{lun:lun,gb:diskSizeGb}}' -o json
+Tool execution failed with exit code 1
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; & $cli account show --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --query '{cloud:environmentName,state:state,id:id}' -o json; if($LASTEXITCODE -eq 0){ & $cli provider list --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --query "[?namespace=='Microsoft.HybridCompute' || namespace=='Microsoft.GuestConfiguration' || namespace=='Microsoft.HybridConnectivity'].{name:namespace,state:registrationState}" -o table }
+Tool execution failed with exit code 1
+
+Fetched [https://raw.githubusercontent.com/Azure/ArcEnabledServersGroupPolicy/main/REA...](https://raw.githubusercontent.com/Azure/ArcEnabledServersGroupPolicy/main/README.md)
+Completed with input: {
+  "url": "https://raw.githubusercontent.com/Azure/ArcEnabledServersGroupPolicy/main/README.md",
+  "max_length": 5700
+}
+
+Ran terminal command: $r=Invoke-RestMethod -UseBasicParsing -Uri https://api.github.com/repos/Azure/ArcEnabledServersGroupPolicy/releases/latest -TimeoutSec 20; $r.tag_name; $r.assets | Select-Object name,digest,browser_download_url | Format-List
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; & $cli account list --query '[].{id:id,state:state}' --output table; if (-not (Test-Path "$HOME\.azure\azureProfile.json")) { 'No Azure CLI profile in this user context' }; $env:AZURE_CORE_LOGIN_EXPERIENCE_V2='off'; & $cli login --output none --only-show-errors; if($LASTEXITCODE -eq 0) { & $cli account show --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --query state -o tsv }
+
+Ran terminal command: $src='https://raw.githubusercontent.com/Azure/ArcEnabledServersGroupPolicy/1.0.11/DeployGPO.ps1'; $text=(Invoke-WebRequest -Uri $src -UseBasicParsing -TimeoutSec 20).Content; ($text -split "`n") | Select-String -Pattern '^param|\[string\]|SecureString|OU|GPOName|GpoDisplay|ArcRemoteShare|GroupName|PrivateLinkScope|Import-GPO|New-GPLink|Secret|^\s+exit\b' | Where-Object { $_.Line -notmatch '^\s*#' } | Select-Object -First 55
+
+Ran terminal command: $src='https://raw.githubusercontent.com/Azure/ArcEnabledServersGroupPolicy/1.0.11/EnableAzureArc.ps1'; $text=(Invoke-WebRequest -Uri $src -UseBasicParsing -TimeoutSec 20).Content; ($text -split "`n") | Select-String -Pattern 'MSI|Out-File|\.xml|PrivateLinkScope|ReportPath|ConfigPath|ReportServer|ArcRemoteShare' | Select-Object -First 32
+
+Ask User
+Completed with input: {
+  "message": "The same CLI still reports no Azure session after your confirmation. I started an interactive Azure CLI login here. Please complete the Microsoft sign-in window on this computer (select the tenant containing the requested subscription). If no window appears, use the previous PowerShell command, wait for it to finish and verify that `account show --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --query state -o tsv` using the same CLI prints `Enabled`. Do not share credentials or codes.",
+  "requestedSchema": {
+    "properties": {
+      "login": {
+        "type": "string",
+        "title": "Sign-in result",
+        "enum": [
+          "Completed and verified Enabled",
+          "No sign-in window or unable to sign in; continue offline",
+          "Login is in progress; continue implementing and retry later"
+        ],
+        "default": "Login is in progress; continue implementing and retry later"
+      }
+    }
+  }
+}
+
+Ran terminal command: $text=(Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/Azure/ArcEnabledServersGroupPolicy/1.0.11/DeployGPO.ps1' -TimeoutSec 20).Content; ($text -split "`n") | Select-String -Pattern 'Validate|^Param|^\s+\[|msi|descriptor|BackupPath|^\$.*Path\s*=|^\s*\$Backupid|^\s*\$.*Acl' | Select-Object -First 68
+
+Fetched [https://learn.microsoft.com/en-us/rest/api/hybridcompute/machines/get?view=re...](https://learn.microsoft.com/en-us/rest/api/hybridcompute/machines/get?view=rest-hybridcompute-2025-01-13)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/rest/api/hybridcompute/machines/get?view=rest-hybridcompute-2025-01-13",
+  "max_length": 5900
+}
+
+Fetched [https://learn.microsoft.com/en-us/rest/api/maintenance/configuration-assignme...](https://learn.microsoft.com/en-us/rest/api/maintenance/configuration-assignments/list?view=rest-maintenance-2023-04-01)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/rest/api/maintenance/configuration-assignments/list?view=rest-maintenance-2023-04-01",
+  "max_length": 2100
+}
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/prepare-extended-se...](https://learn.microsoft.com/en-us/azure/azure-arc/servers/prepare-extended-security-updates)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/prepare-extended-security-updates",
+  "start_index": 9620,
+  "max_length": 2800
+}
+
+Search for `function (Protect-LabDirectory|Wait-LabWindowsGuest|Set-LabVMBaseline)`
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; & $cli account show --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --query state --output tsv
+Tool execution failed with exit code 1
+
+Fetched [https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-version](https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-version)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-version",
+  "max_length": 1700
+}
+
+Fetched [https://learn.microsoft.com/en-us/powershell/module/updateservices/set-wsuspr...](https://learn.microsoft.com/en-us/powershell/module/updateservices/set-wsusproduct?view=windowsserver2022-ps)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/powershell/module/updateservices/set-wsusproduct?view=windowsserver2022-ps",
+  "max_length": 2450
+}
+
+Edit [](), []()
+
+`Request interactive Microsoft sign-in for Azure CLI in this Windows session` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "arc-signin",
+  "delay": 0
+}
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; & $cli account list --all --refresh --query "[?id=='95642268-5116-484d-9b88-7dfce8c20ce4' || starts_with(id, '95642268') || name=='Microsoft Azure Sponsorship-Factory'].{name:name,id:id,state:state}" -o table; & $cli account list --all --query 'length(@)' -o tsv
+Tool execution failed with exit code 255
+
+Ran terminal command: Import-Module .\ex2-arc\ArcLab.psm1 -Force; $c=Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; $p=Get-ArcLabPlan $c @(@{Name='InternalNAT';Active=$true;InternalIPInterfaceAddressPrefix='192.168.0.0/24'}); $p | ConvertTo-Json -Depth 3
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $env:AZURE_CORE_LOGIN_EXPERIENCE_V2='off'; & $cli login --tenant 0e478cd4-3e52-496d-ac3a-419ca58ba7ac --output none --only-show-errors; if ($LASTEXITCODE -eq 0) { & $cli vm get-instance-view --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 -g rg-infra-winmig-apac-v-chengzhiz-poc -n m2 --query '{name:name,security:securityProfile.securityType,location:location,power:instanceView.statuses[-1].code,agent:instanceView.vmAgent.statuses[0].displayStatus,os:instanceView.osName,image:storageProfile.imageReference.sku,size:hardwareProfile.vmSize,disks:storageProfile.dataDisks[].{lun:lun,gb:diskSizeGb}}' -o json }
+
+Edit [](), []()
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; & $cli account show --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --query state -o tsv; if($LASTEXITCODE -eq 0){ .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Inventory -AzureCli $cli -StartHost }
+Tool execution failed with exit code 1
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; & $cli vm get-instance-view -h | Select-String -Pattern 'Example|instanceView|--name|--resource-group'
+
+Ask User
+Completed with input: {
+  "message": "Azure CLI found the Contoso tenant from the screenshot but returned AADSTS50076 (MFA required). I requested a tenant-specific login. Please complete that Microsoft prompt if available, or run `& \"$HOME\\.copilot\\session-state\\e25e7416-3f55-468d-83f1-9042367fdd26\\files\\AzureCLI\\bin\\az.cmd\" login --tenant 0e478cd4-3e52-496d-ac3a-419ca58ba7ac --output none` in your terminal. No credentials or codes are needed here.",
+  "requestedSchema": {
+    "properties": {
+      "mfa": {
+        "type": "string",
+        "title": "Contoso MFA status",
+        "enum": [
+          "Completed, retry Azure",
+          "Continue offline; I will sign in later"
+        ],
+        "default": "Continue offline; I will sign in later"
+      }
+    }
+  }
+}
+
+Edit []()
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; & $cli account list --all --query "[?tenantId=='0e478cd4-3e52-496d-ac3a-419ca58ba7ac' && id=='95642268-5116-484d-9b88-7dfce8c20ce4'].{id:id,state:state}" -o json; & $cli account show --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --query state -o tsv; if ($LASTEXITCODE -eq 0) { .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Inventory -AzureCli $cli -StartHost }
+Tool execution failed with exit code 1
+
+Ran terminal command: Get-ChildItem .\ex2-arc -Filter '*.ps*1' | ForEach-Object { $errs=$null; $null=[Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$null,[ref]$errs); $errs | Format-List Message,Extent }; [Security.AccessControl.DirectorySecurity]::new().GetType().Name; [System.Management.Automation.Remoting.PSRemotingTransportException].FullName
+
+Edit [](), []()
+Completed with input: "*** Begin Patch\n*** Add File: ex2-arc/unattend.xml\n+<?xml version=\"1.0\" encoding=\"utf-8\"?>\n+<unattend xmlns=\"urn:schemas-microsoft-com:unattend\">\n+  <settings pass=\"specialize\">\n+    <component name=\"Microsoft-Windows-Shell-Setup\" processorArchitecture=\"amd64\" publicKeyToken=\"31bf3856ad364e35\" language=\"neutral\" versionScope=\"nonSxS\">\n+      <ComputerName>{{NAME}}</ComputerName>\n+      <TimeZone>UTC</TimeZone>\n+    </component>\n+  </settings>\n+  <settings pass=\"oobeSystem\">\n+    <component name=\"Microsoft-Windows-International-Core\" processorArchitecture=\"amd64\" publicKeyToken=\"31bf3856ad364e35\" language=\"neutral\" versionScope=\"nonSxS\">\n+      <InputLocale>en-US</InputLocale>\n+      <SystemLocale>en-US</SystemLocale>\n+      <UILanguage>en-US</UILanguage>\n+      <UserLocale>en-US</UserLocale>\n+    </component>\n+    <component name=\"Microsoft-Windows-Shell-Setup\" processorArchitecture=\"amd64\" publicKeyToken=\"31bf3856ad364e35\" language=\"neutral\" versionScope=\"nonSxS\">\n+      <OOBE>\n+        <HideEULAPage>true</HideEULAPage>\n+        <HideLocalAccountScreen>true</HideLocalAccountScreen>\n+        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>\n+        <ProtectYourPC>3</ProtectYourPC>\n+      </OOBE>\n+      <UserAccounts>\n+        <AdministratorPassword><Value>{{PASSWORD}}</Value><PlainText>true</PlainText></AdministratorPassword>\n+      </UserAccounts>\n+    </component>\n+  </settings>\n+</unattend>\n*** Add File: ex2-arc/New-ArcGuests.ps1\n+# Run through Invoke-ArcLab.ps1 on m2.\n+function Get-ArcMedia {\n+    param($Medium)\n+    $path = \"D:\\ISO\\$($Medium.Name)\"\n+    if (-not (Test-Path -LiteralPath $path)) { $path = \"$root\\$($Medium.Name)\" }\n+    if (-not (Test-Path -LiteralPath $path)) {\n+        if ($Step -ne 'Media') { throw \"Run Media first: $path missing.\" }\n+        $url = \"https://go.microsoft.com/fwlink/p/?LinkID=$($Medium.LinkId)&clcid=0x409&culture=en-us&country=US\"\n+        & curl.exe --fail --location --retry 3 --silent --show-error --proto '=https' --max-time 3600 --output \"$path.partial\" $url\n+        if ($LASTEXITCODE -ne 0) { throw \"Media download failed for $($Medium.Name): curl $LASTEXITCODE.\" }\n+        if ((Get-FileHash -LiteralPath \"$path.partial\").Hash -ne $Medium.Sha256) { throw \"ISO checksum mismatch: $path.partial\" }\n+        Move-Item -LiteralPath \"$path.partial\" -Destination $path\n+    }\n+    elseif ((Get-FileHash -LiteralPath $path).Hash -ne $Medium.Sha256) { throw \"ISO checksum mismatch: $path\" }\n+    $path\n+}\n+\n+function New-ArcSystemDisk {\n+    param($Guest,[string]$Iso,[string]$Path,[pscredential]$Credential)\n+    $image = Get-DiskImage -ImagePath $Iso\n+    $mountIso = -not $image.Attached\n+    $attached = $false\n+    try {\n+        if ($mountIso) { $image = Mount-DiskImage -ImagePath $Iso -PassThru }\n+        $wim = \"$(($image | Get-Volume).DriveLetter):\\sources\\install.wim\"\n+        $index = @(Get-WindowsImage -ImagePath $wim | Where-Object ImageName -like '*Datacenter*Desktop Experience*')\n+        if ($index.Count -ne 1) { throw \"Expected one Datacenter Desktop Experience image in $wim.\" }\n+        $meta = Get-WindowsImage -ImagePath $wim -Index $index[0].ImageIndex\n+        if (([version]$meta.Version).Build -ne $config.Media[$Guest.OS].Build) { throw \"Unexpected Windows image $($meta.Version).\" }\n+        New-VHD -Path $Path -SizeBytes 80GB -Dynamic | Out-Null\n+        $vhd = Mount-VHD -Path $Path -PassThru\n+        $attached = $true\n+        $disk = $vhd | Get-Disk\n+        if ($disk.PartitionStyle -ne 'RAW' -or $disk.IsSystem -or $disk.IsBoot -or $disk.Size -ne 80GB) { throw 'Not the new empty VHDX.' }\n+        Initialize-Disk -Number $disk.Number -PartitionStyle GPT\n+        $efi = New-Partition -DiskNumber $disk.Number -Size 260MB -AssignDriveLetter\n+        Format-Volume -Partition $efi -FileSystem FAT32 -Force -Confirm:$false | Out-Null\n+        New-Partition -DiskNumber $disk.Number -Size 16MB -GptType '{e3c9e316-0b5c-4db8-817d-f92df00215ae}' | Out-Null\n+        $windows = New-Partition -DiskNumber $disk.Number -UseMaximumSize -AssignDriveLetter\n+        Format-Volume -Partition $windows -FileSystem NTFS -Force -Confirm:$false | Out-Null\n+        $volume = \"$($windows.DriveLetter):\"\n+        Expand-WindowsImage -ImagePath $wim -Index $meta.ImageIndex -ApplyPath \"$volume\\\" | Out-Null\n+        & \"$volume\\Windows\\System32\\bcdboot.exe\" \"$volume\\Windows\" /s \"$($efi.DriveLetter):\" /f UEFI | Out-Null\n+        if ($LASTEXITCODE -ne 0) { throw \"BCDBoot failed on $Path.\" }\n+        $efi | Set-Partition -GptType '{c12a7328-f81f-11d2-ba4b-00a0c93ec93b}'\n+        $answer = [IO.File]::ReadAllText(\"$PSScriptRoot\\unattend.xml\").Replace('{{NAME}}',$Guest.Name)\n+        $answer = $answer.Replace('{{PASSWORD}}',[Security.SecurityElement]::Escape($Credential.GetNetworkCredential().Password))\n+        New-Item -ItemType Directory -Path \"$volume\\Windows\\Panther\" -Force | Out-Null\n+        [IO.File]::WriteAllText(\"$volume\\Windows\\Panther\\unattend.xml\",$answer)\n+    }\n+    finally {\n+        if ($attached) { Dismount-VHD -Path $Path }\n+        if ($mountIso) { Dismount-DiskImage -ImagePath $Iso | Out-Null }\n+    }\n+}\n+\n+$media = @{}\n+foreach ($key in $config.Media.Keys) {\n+    $media[$key] = Get-ArcMedia $config.Media[$key]\n+    Write-Host \"Verified SHA-256: $($media[$key])\"\n+}\n+if ($Step -eq 'Media') { return }\n+if ($plan.CreateNat) {\n+    New-VMSwitch -SwitchName $switchName -SwitchType Internal | Out-Null\n+    New-NetIPAddress -InterfaceAlias \"vEthernet ($switchName)\" -IPAddress $plan.Gateway -PrefixLength 24 | Out-Null\n+    New-NetNat -Name 'CSC-LAB-NAT' -InternalIPInterfaceAddressPrefix $plan.Prefix | Out-Null\n+}\n+foreach ($guest in $plan.Guests) {\n+    $name = $guest.Name\n+    $folder = \"$root\\$name\"\n+    $vm = $all | Where-Object Name -eq $name\n+    if (-not $vm) {\n+        if (Test-Path -LiteralPath $folder) { throw \"Inspect incomplete build in $folder; nothing will be overwritten.\" }\n+        $credential = Get-GuestCredential $name -Create\n+        New-Item -ItemType Directory -Path $folder | Out-Null\n+        New-ArcSystemDisk $guest $media[$guest.OS] \"$folder\\os.vhdx\" $credential\n+        $vm = New-VM -Name $name -Generation 2 -Path $root -VHDPath \"$folder\\os.vhdx\" -SwitchName $switchName -MemoryStartupBytes ($guest.MemoryGB*1GB)\n+        Set-VM -VM $vm -Notes \"CSC-ArcLab/ex2 $($guest.IP)\" -AutomaticCheckpointsEnabled $false -AutomaticStopAction ShutDown -AutomaticStartAction StartIfRunning\n+        Set-VMProcessor -VMName $name -Count $guest.CPU\n+        Set-VMFirmware -VMName $name -EnableSecureBoot On -SecureBootTemplate MicrosoftWindows -FirstBootDevice (Get-VMHardDiskDrive -VMName $name)\n+        if ($name -eq $wsus) {\n+            New-VHD -Path \"$folder\\content.vhdx\" -SizeBytes 120GB -Dynamic | Out-Null\n+            Add-VMHardDiskDrive -VMName $name -Path \"$folder\\content.vhdx\"\n+        }\n+    }\n+    if ($vm.State -eq 'Off') { Start-VM -Name $name | Out-Null }\n+    elseif ($vm.State -ne 'Running') { throw \"$name in unexpected state $($vm.State).\" }\n+}\n+foreach ($guest in $plan.Guests) {\n+    $name = $guest.Name\n+    $local = $name -eq $dc -and -not (Test-Path -LiteralPath \"$root\\forest-created\")\n+    Wait-Guest $name -LocalDC:$local\n+    Invoke-ArcCheck $evidence $name 'Guest' {\n+        Invoke-Guest $name {\n+            param($name,$ip,$gateway,$dns,$build)\n+            $ErrorActionPreference = 'Stop'\n+            if ($env:COMPUTERNAME -ne $name -or [Environment]::OSVersion.Version.Build -ne $build) { throw 'Guest identity/build mismatch.' }\n+            $file = 'C:\\Windows\\Panther\\unattend.xml'\n+            if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file -Force }\n+            $nic = @(Get-NetAdapter | Where-Object Status -eq Up)\n+            if ($nic.Count -ne 1) { throw 'Expected exactly one connected guest NIC.' }\n+            $idx = $nic[0].ifIndex\n+            $addresses = @(Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.InterfaceIndex -eq $idx -and $_.IPAddress -notlike '169.254.*' })\n+            if ($addresses.Count -eq 0) {\n+                Set-NetIPInterface -InterfaceIndex $idx -AddressFamily IPv4 -Dhcp Disabled\n+                New-NetIPAddress -InterfaceIndex $idx -IPAddress $ip -PrefixLength 24 -DefaultGateway $gateway | Out-Null\n+                Start-Sleep 4\n+            }\n+            elseif ($addresses.Count -ne 1 -or $addresses[0].IPAddress -ne $ip) { throw 'Unexpected existing guest IP.' }\n+            $current = Get-NetIPAddress -InterfaceIndex $idx -IPAddress $ip -AddressFamily IPv4\n+            if ($current.AddressState -ne 'Preferred' -or $current.PrefixLength -ne 24 -or\n+                (Get-NetRoute -InterfaceIndex $idx -DestinationPrefix '0.0.0.0/0').NextHop -ne $gateway) { throw \"Invalid guest address or gateway: $ip.\" }\n+            Set-DnsClientServerAddress -InterfaceIndex $idx -ServerAddresses $dns\n+            @{ IP = $ip; Gateway = $gateway; DNS = $dns; Build = $build; Name = $name }\n+        } -Arguments @($name,$guest.IP,$plan.Gateway,$plan.DNS,$config.Media[$guest.OS].Build) -LocalDC:$local\n+    }\n+}\n*** End Patch\n"
+Tool execution failed
+
+User: the Directory is Contoso (MngEnvMCAP400868.onmicrosoft.com)
+
+Copilot: Ran terminal command: (Invoke-RestMethod -UseBasicParsing 'https://login.microsoftonline.com/MngEnvMCAP400868.onmicrosoft.com/v2.0/.well-known/openid-configuration' -TimeoutSec 15).issuer
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; & $cli account show --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --query '{state:state,tenantId:tenantId}' -o json; if ($LASTEXITCODE -eq 0) { .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Inventory -AzureCli $cli -StartHost }
+Tool execution failed with exit code 1
+
+List Shell Sessions
+Completed with input: {}
+
+Edit [](), [](), [](), []()
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; & $cli account list --all --query "[?tenantId=='0e478cd4-3e52-496d-ac3a-419ca58ba7ac'].state" -o json; if (Test-Path "$env:LOCALAPPDATA\Programs\AzureCLI-2.94.1") { 'Portable Programs folder present' }
+
+Searched the web for `WSUS PowerShell GetSubscription StartSynchronizationForCategoryOnly SetUpdate...`
+Completed with input: {
+  "query": "WSUS PowerShell GetSubscription StartSynchronizationForCategoryOnly SetUpdateCategories UpdateCategoryCollection SetUpdateClassifications Windows Server 2016 Security Updates powershell postinstall WSUS WID example"
+}
+
+Fetched [https://learn.microsoft.com/en-us/rest/api/hybridcompute/license-profiles/get...](https://learn.microsoft.com/en-us/rest/api/hybridcompute/license-profiles/get?view=rest-hybridcompute-2025-01-13)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/rest/api/hybridcompute/license-profiles/get?view=rest-hybridcompute-2025-01-13",
+  "start_index": 6000,
+  "max_length": 1250
+}
+
+Edit [](), []()
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Inventory -StartHost -AzureCli $cli
+Tool execution failed with exit code 1
+
+Ran terminal command: $url='https://github.com/Azure/ArcEnabledServersGroupPolicy/releases/download/1.0.11/ArcEnabledServersGroupPolicy_v1.0.11.zip'; $zip=Join-Path $env:TEMP ('csc-check-'+[guid]::NewGuid()+'.zip'); try {curl.exe -fsSL --max-time 40 $url -o $zip; if ($LASTEXITCODE) { throw 'GPO archive download failed' }; (Get-FileHash $zip).Hash; Add-Type -AssemblyName System.IO.Compression.FileSystem; $archive=[IO.Compression.ZipFile]::OpenRead($zip); try { $archive.Entries | Where-Object Name -in 'ScheduledTasks.xml','DeployGPO.ps1','AzureArcDeployment.psm1','EnableAzureArc.ps1' | ForEach-Object { $_.FullName; if ($_.Name -eq 'ScheduledTasks.xml'){ $reader=[IO.StreamReader]::new($_.Open()); try{ [xml]$x=$reader.ReadToEnd(); $x.ScheduledTasks.ChildNodes | Select-Object name,clsid }finally{$reader.Dispose()} } } }finally{ $archive.Dispose() } }finally{ if(Test-Path -LiteralPath $zip){Remove-Item -LiteralPath $zip} }
+
+Searched the web for `Azure azcmagent show -j agent status "resourceId" "agentVersion" "version" su...`
+Completed with input: {
+  "query": "Azure azcmagent show -j agent status \"resourceId\" \"agentVersion\" \"version\" subscriptionId keys windows azcmagent show JSON result example"
+}
+
+Searched the web for `site:learn.microsoft.com IUpdateServer GetUpdateCount UpdateServices GetUpdat...`
+Completed with input: {
+  "query": "site:learn.microsoft.com IUpdateServer GetUpdateCount UpdateServices GetUpdateCategories HostBinariesOnMicrosoftUpdate IUpdateServerConfiguration"
+}
+
+Read Terminal
+Completed with input: {
+  "shellId": "arc-contoso",
+  "delay": 5
+}
+
+Ran terminal command: $raw=(Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/Azure/ArcEnabledServersGroupPolicy/1.0.11/DeployGPO.ps1' -TimeoutSec 20).Content; ($raw -split "`n") | Select-String -Pattern 'Kds|RootKey|SID|Import-Module|AzureConnectedMachineAgent|validate|PSModule|Nuget|PackageProvider|msiexec|Write-Error|[Tt]elemetry' | Select-Object -First 38
+
+Searched the web for `azcmagent show -j "resourceGroup" "agentVersion" "resourceName" subscriptionI...`
+Completed with input: {
+  "query": "azcmagent show -j \"resourceGroup\" \"agentVersion\" \"resourceName\" subscriptionId \"resourceId\" status Azure Arc json Microsoft Learn"
+}
+
+Ran terminal command: $ErrorActionPreference='Stop'; Import-Module .\ex2-arc\ArcLab.psm1 -Force; $c = Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; $n='LAB-W16-01'; $d=Join-Path $env:TEMP ('evidence-'+[guid]::NewGuid()); New-Item -ItemType Directory -Path $d | Out-Null; try {Invoke-ArcCheck $d $n 'Test' { @{ Server=$n; Root=$c.Root } }; Get-ChildItem $d | Get-Content -Raw }finally { Get-ChildItem -LiteralPath $d -File | Remove-Item; Remove-Item -LiteralPath $d }
+
+Stop Terminal Session
+Completed with input: {
+  "shellId": "arc-contoso"
+}
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $env:AZURE_CORE_LOGIN_EXPERIENCE_V2='off'; $env:AZURE_CORE_ENABLE_BROKER_ON_WINDOWS='false'; & $cli login --tenant MngEnvMCAP400868.onmicrosoft.com --output none --only-show-errors; if ($LASTEXITCODE -eq 0) { .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Inventory -StartHost -AzureCli $cli }
+
+Edit [](), []()
+Completed with input: "*** Begin Patch\n*** Update File: ex2-arc/Invoke-ArcLab.ps1\n@@\n function Wait-Guest {\n@@\n     throw \"$Name PowerShell Direct timed out: $reason\"\n }\n \n+function Get-GuestArcStatus {\n+    param([string]$Name)\n+    $agent = Invoke-Guest $Name {\n+        param($region,$private)\n+        $ErrorActionPreference = 'Stop'\n+        $exe = \"$env:ProgramFiles\\AzureConnectedMachineAgent\\azcmagent.exe\"\n+        $options = @('check','--location',$region)\n+        if ($private) { $options += '--enable-pls-check' }\n+        $check = & $exe @options\n+        if ($LASTEXITCODE) { throw \"Arc network check failed: $check\" }\n+        $raw = & $exe show --json\n+        if ($LASTEXITCODE) { throw 'azcmagent show failed.' }\n+        $state = ($raw -join \"`n\") | ConvertFrom-Json\n+        $version = & $exe version\n+        if ($LASTEXITCODE -or \"$version\" -notmatch '\\d+\\.\\d+(\\.\\d+){0,2}') { throw \"Unknown agent version: $version\" }\n+        $id = $state.resourceId\n+        if (-not $id -and $state.subscriptionId -and $state.resourceGroup -and $state.resourceName) {\n+            $id = \"/subscriptions/$($state.subscriptionId)/resourceGroups/$($state.resourceGroup)/providers/Microsoft.HybridCompute/machines/$($state.resourceName)\"\n+        }\n+        @{ status = $state.status; resourceId = $id; version = $Matches[0]; location = $state.location\n+            tenantId = $state.tenantId; lastHeartbeat = $state.lastHeartbeat; network = $check }\n+    } -Arguments @($config.Region,[bool]$config.PrivateLinkScope)\n+    Assert-ArcAgent $agent $config $Name\n+    if ($agent.tenantId -ne $config.TenantId) { throw \"Wrong Arc tenant for $Name.\" }\n+    $agent\n+}\n+\n*** Add File: ex2-arc/Connect-ArcPilot.ps1\n+# Pilot and Gpo are interactive host steps; never send the onboarding credential via Run Command.\n+$second = 'LAB-W16-02'\n+$gpoFile = \"$root\\onboarding-gpo.txt\"\n+$downloadAgent = {\n+    param($path)\n+    $ErrorActionPreference = 'Stop'\n+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12\n+    Invoke-WebRequest -Uri 'https://aka.ms/AzureConnectedMachineAgent' -UseBasicParsing -OutFile $path -TimeoutSec 300\n+    $signature = Get-AuthenticodeSignature -FilePath $path\n+    if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'CN=Microsoft Corporation,') {\n+        throw \"Untrusted Azure agent installer: $($signature.Status)\"\n+    }\n+}\n+if ($Step -eq 'Pilot') {\n+    if (-not (Test-Path -LiteralPath \"$root\\before-$pilot.json\")) { throw 'Capture Baseline before installing Arc.' }\n+    Invoke-ArcCheck $evidence $pilot 'ManualArc' {\n+        $msi = 'C:\\Windows\\Temp\\AzureConnectedMachineAgent.msi'\n+        Invoke-Guest $pilot $downloadAgent -Arguments @($msi)\n+        Invoke-Guest $pilot {\n+            param($path,$c)\n+            $ErrorActionPreference = 'Stop'\n+            $exe = \"$env:ProgramFiles\\AzureConnectedMachineAgent\\azcmagent.exe\"\n+            if (-not (Test-Path -LiteralPath $exe)) {\n+                $install = Start-Process msiexec.exe -ArgumentList @('/i',$path,'/qn','/norestart') -Wait -PassThru\n+                if ($install.ExitCode) { throw \"Agent installer exit $($install.ExitCode); 3010 requires a guest reboot.\" }\n+            }\n+            $check = @('check','--location',$c.Region)\n+            $connect = @('connect','--use-device-code','--subscription-id',$c.Subscription,'--resource-group',$c.ResourceGroup,\n+                '--tenant-id',$c.TenantId,'--location',$c.Region,'--resource-name',$env:COMPUTERNAME)\n+            if ($c.PrivateLinkScope) {\n+                $check += '--enable-pls-check'\n+                $connect += @('--private-link-scope',$c.PrivateLinkScope)\n+            }\n+            & $exe @check | Out-Host\n+            if ($LASTEXITCODE) { throw 'Agent connectivity check failed.' }\n+            $raw = & $exe show --json\n+            if ($LASTEXITCODE) { throw 'Cannot inspect existing registration.' }\n+            $state = ($raw -join \"`n\") | ConvertFrom-Json\n+            if ($state.status -ne 'Connected') {\n+                if ($state.resourceId -or $state.subscriptionId) { throw 'Existing Arc registration detected; check agent health instead of reconnecting.' }\n+                & $exe @connect | ForEach-Object { Write-Host $_ }\n+                if ($LASTEXITCODE) { throw \"Manual Arc onboarding failed (exit $LASTEXITCODE).\" }\n+            }\n+        } -Arguments @($msi,$config)\n+        Get-GuestArcStatus $pilot\n+    }\n+    return\n+}\n+\n+if ($Step -eq 'Gpo') {\n+    if (Test-Path -LiteralPath $gpoFile) { throw 'Onboarding GPO already provisioned. Verify before changing scope.' }\n+    if (-not (Test-Path -LiteralPath \"$root\\before-$second.json\")) { throw 'Capture Baseline first.' }\n+    Get-GuestArcStatus $pilot | Out-Null\n+    Invoke-Guest $dc {\n+        $ErrorActionPreference = 'Stop'\n+        if ((Get-SmbShare | Where-Object Name -eq ArcOnboarding) -or (Test-Path 'C:\\ArcOnboarding')) {\n+            throw 'Deployment share or folder already exists. Inspect before retrying.'\n+        }\n+        New-Item -Path 'C:\\ArcOnboarding' -ItemType Directory | Out-Null\n+        & icacls.exe C:\\ArcOnboarding /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' | Out-Null\n+        if ($LASTEXITCODE) { throw 'Cannot secure deployment directory.' }\n+    }\n+    Invoke-Guest $dc $downloadAgent -Arguments @('C:\\ArcOnboarding\\AzureConnectedMachineAgent.msi')\n+    Invoke-ArcCheck $evidence $dc 'ArcGpo' {\n+        $deployed = Invoke-Guest $dc {\n+            param($c,$clientId,$secret,$computer)\n+            $ErrorActionPreference = 'Stop'\n+            $path = 'C:\\ArcOnboarding'\n+            $zip = 'C:\\Windows\\Temp\\ArcGPO-1.0.11.zip'\n+            $unpack = 'C:\\Windows\\Temp\\ArcGPO-' + [guid]::NewGuid()\n+            $url = 'https://github.com/Azure/ArcEnabledServersGroupPolicy/releases/download/1.0.11/ArcEnabledServersGroupPolicy_v1.0.11.zip'\n+            Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip -TimeoutSec 180\n+            if ((Get-FileHash $zip).Hash -ne 'e6f1b279474cda2e3ce1d8d52181b267a1c41163e64dd49d5cd23414b0d8c66e') { throw 'GPO package hash mismatch.' }\n+            Expand-Archive -LiteralPath $zip -DestinationPath $unpack\n+            $script = @(Get-ChildItem -LiteralPath $unpack -Filter DeployGPO.ps1 -Recurse)\n+            if ($script.Count -ne 1) { throw 'Unexpected GPO archive layout.' }\n+            $data = @{ DomainFQDN = $c.Domain; ReportServerFQDN = \"$env:COMPUTERNAME.$($c.Domain)\"\n+                ArcRemoteShare = 'ArcOnboarding'; SubscriptionId = $c.Subscription; ResourceGroup = $c.ResourceGroup\n+                Location = $c.Region; TenantId = $c.TenantId; ServicePrincipalClientId = $clientId }\n+            if ($c.PrivateLinkScope) { $data.PrivateLinkScopeId = $c.PrivateLinkScope }\n+            New-SmbShare -Name ArcOnboarding -Path $path -EncryptData $true -FullAccess 'BUILTIN\\Administrators' `\n+                -ChangeAccess \"$($c.NetBIOS)\\$computer`$\" | Out-Null\n+            $before = @(Get-GPO -All | Select-Object -ExpandProperty Id)\n+            try {\n+                $data.ServicePrincipalSecret = [pscredential]::new('lab',$secret).GetNetworkCredential().Password\n+                & $script[0].FullName @data | Out-Null\n+            }\n+            finally { $data.Remove('ServicePrincipalSecret') }\n+            $new = @(Get-GPO -All | Where-Object { $_.Id -notin $before -and $_.DisplayName.StartsWith('[MSFT] Azure Arc Servers Onboarding') })\n+            if ($new.Count -ne 1 -or -not (Test-Path \"$path\\AzureArcDeploy\\encryptedServicePrincipalSecret\") -or\n+                -not (Test-Path \"$path\\AzureArcDeploy\\ArcInfo.json\")) { throw 'Official GPO deployment incomplete.' }\n+            $id = $new[0].Id\n+            if ((Get-GPOReport -Guid $id -ReportType Xml) -notmatch 'Arc Agent Installation') { throw 'No onboarding task in imported GPO.' }\n+            Set-GPPermission -Guid $id -TargetType Group -TargetName 'Authenticated Users' -PermissionLevel GpoRead -Replace | Out-Null\n+            Set-GPPermission -Guid $id -TargetType Computer -TargetName $computer -PermissionLevel GpoApply | Out-Null\n+            $ou = \"OU=Arc-Pilot,OU=CSC-LAB,$((Get-ADDomain).DistinguishedName)\"\n+            New-GPLink -Guid $id -Target $ou -LinkEnabled Yes | Out-Null\n+            @{ Id = $id.ToString(); Name = $new[0].DisplayName; OU = $ou; Apply = $computer }\n+        } -Arguments @($config,$ClientId.ToString(),$OnboardingSecret,$second)\n+        if (-not $deployed.Id) { throw 'No GPO ID returned by DC.' }\n+        Set-Content -LiteralPath $gpoFile -Value $deployed.Id\n+        $deployed\n+    }\n+}\n+else {\n+    $id = [guid](Get-Content -LiteralPath $gpoFile -Raw).Trim()\n+    if ($Step -eq 'DisableGpo') {\n+        Invoke-ArcCheck $evidence $dc 'DisableGpo' {\n+            Invoke-Guest $dc {\n+                param($id)\n+                $ErrorActionPreference = 'Stop'\n+                $gpo = Get-GPO -Guid $id\n+                if (-not $gpo.DisplayName.StartsWith('[MSFT] Azure Arc Servers Onboarding')) { throw 'Not a lab Arc GPO.' }\n+                $gpo.GpoStatus = 'AllSettingsDisabled'\n+                if ((Get-GPO -Guid $id).GpoStatus -ne 'AllSettingsDisabled') { throw 'GPO was not disabled.' }\n+                Remove-SmbShare -Name ArcOnboarding -Force\n+                @{ GPO = $gpo.DisplayName; Status = 'Disabled'; Share = 'Removed' }\n+            } -Arguments @($id)\n+        }\n+        return\n+    }\n+    if ($Step -eq 'Wave') {\n+        Get-GuestArcStatus $second | Out-Null\n+        if (-not (Test-Path \"$root\\excluded-$id\") -or -not (Test-Path \"$root\\before-$wave.json\")) { throw 'Run Baseline and Exclude with -IncludeWave first.' }\n+    }\n+    Invoke-Guest $dc {\n+        param($id,$wave,$step,$netbios)\n+        $ErrorActionPreference = 'Stop'\n+        $base = \"OU=CSC-LAB,$((Get-ADDomain).DistinguishedName)\"\n+        $computer = Get-ADComputer -Identity $wave\n+        $gpo = Get-GPO -Guid $id\n+        if ($gpo.GpoStatus -ne 'AllSettingsEnabled' -or $computer.DistinguishedName -ne \"CN=$wave,OU=Arc-Excluded,$base\") {\n+            throw 'Expected enabled onboarding GPO and third guest in excluded OU.'\n+        }\n+        if ($step -eq 'Wave') {\n+            $target = \"OU=Arc-Wave1,$base\"\n+            Grant-SmbShareAccess -Name ArcOnboarding -AccountName \"$netbios\\$wave`$\" -AccessRight Change -Force | Out-Null\n+            Set-GPPermission -Guid $id -TargetType Computer -TargetName $wave -PermissionLevel GpoApply | Out-Null\n+            New-GPLink -Guid $id -Target $target -LinkEnabled Yes | Out-Null\n+            Move-ADObject -Identity $computer.DistinguishedName -TargetPath $target\n+        }\n+    } -Arguments @($id,$wave,$Step,$config.NetBIOS)\n+}\n+$target = if ($Step -eq 'Gpo') { $second } else { $wave }\n+Invoke-ArcCheck $evidence $target $Step {\n+    $applied = Invoke-Guest $target {\n+        param($exclude)\n+        $ErrorActionPreference = 'Stop'\n+        $update = & gpupdate.exe /target:computer /force /wait:180\n+        if ($LASTEXITCODE) { throw \"Policy refresh failed: $update\" }\n+        $report = & gpresult.exe /scope computer /r\n+        if ($LASTEXITCODE) { throw 'gpresult failed.' }\n+        $task = Get-ScheduledTask | Where-Object TaskName -eq 'Arc Agent Installation'\n+        if ($exclude -and ($task -or (Test-Path \"$env:ProgramFiles\\AzureConnectedMachineAgent\\azcmagent.exe\"))) {\n+            throw 'Excluded computer has onboarding task or agent.'\n+        }\n+        @{ GpResult = $report; Task = [bool]$task; Pending = -not $exclude }\n+    } -Arguments @(($Step -eq 'Exclude'))\n+    if ($Step -eq 'Exclude') { New-Item -Path \"$root\\excluded-$id\" -ItemType File -Force | Out-Null }\n+    $applied\n+}\n*** End Patch\n"
+Tool execution failed
+
+`Use Azure CLI browser login for the named Contoso directory after the Windows prompt stalled` completed
+
+Read Terminal
+Completed with input: {
+  "shellId": "contoso-browser",
+  "delay": 0
+}
+
+User: #attachment:Pasted Image see the attached screen snapshot, it is showing the current Directory name is Contoso
+
+Copilot: Edit []()
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Preflight -AzureCli $cli
+
+Ran terminal command: Get-ChildItem .\ex2-arc -Filter '*.ps*1' | ForEach-Object { $errs=$null; $null=[Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$null,[ref]$errs); if($errs.Count) { $_.Name; $errs | Format-List Message,Extent } }; git --no-pager status --short; $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; & $cli resource list --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --resource-group rg-infra-winmig-apac-v-chengzhiz-poc --resource-type Microsoft.HybridCompute/machines --query "[?starts_with(name, 'LAB-W16-')].name" --output json
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Media -AzureCli $cli
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; & $cli ad sp list --display-name CSC-LAB-ARC-ONBOARD --query '[].displayName' --output json --only-show-errors; & $cli resource list --subscription 95642268-5116-484d-9b88-7dfce8c20ce4 --resource-group rg-infra-winmig-apac-v-chengzhiz-poc --resource-type Microsoft.HybridCompute/privateLinkScopes --query '[].name' --output json --only-show-errors
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $target=@('--subscription','95642268-5116-484d-9b88-7dfce8c20ce4','--resource-group','rg-infra-winmig-apac-v-chengzhiz-poc'); & $cli resource show @target --resource-type Microsoft.HybridCompute/privateLinkScopes --name fortazurearc --query '{region:location,network:properties.publicNetworkAccess,connections:properties.privateEndpointConnections[].properties.privateLinkServiceConnectionState.status}' --only-show-errors --output json; & $cli network private-endpoint list @target --query "[?contains(privateLinkServiceConnections[0].privateLinkServiceId || 'none', 'fortazurearc')].{name:name,subnet:subnet.id,domains:customDnsConfigs}" --output json --only-show-errors
+
+Ran terminal command: $xml=[xml](Get-Content -Raw .\ex2-arc\unattend.xml); $xml.unattend.settings | ForEach-Object { $_.pass }; $acl=New-Object Security.AccessControl.DirectorySecurity; $acl.SetSecurityDescriptorSddlForm('O:BAG:BAD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)'); $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]) | Select-Object IdentityReference,FileSystemRights; $path='C:\Windows\Temp\csc-arc-test'; $guest=@{Name='LAB-DC01'}; $n='LAB-DC01'; $cred=[pscredential]::new('test',(ConvertTo-SecureString ([guid]::NewGuid().ToString()) -AsPlainText -Force)); [xml]$rendered=[IO.File]::ReadAllText((Resolve-Path .\ex2-arc\unattend.xml)).Replace('{{NAME}}',$guest.Name).Replace('{{PASSWORD}}',[Security.SecurityElement]::Escape($cred.GetNetworkCredential().Password)); $rendered.unattend.settings[0].component.ComputerName
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $target=@('--subscription','95642268-5116-484d-9b88-7dfce8c20ce4','--resource-group','rg-infra-winmig-apac-v-chengzhiz-poc'); & $cli network private-endpoint dns-zone-group list @target --endpoint-name fortazurearc --query '[].privateDnsZoneConfigs[].recordSets[].{fqdn:fqdn,ips:ipAddresses}' --output json --only-show-errors; $nic=& $cli network private-endpoint show @target -n fortazurearc --query 'networkInterfaces[0].id' --output tsv; if($LASTEXITCODE -eq 0){ & $cli network nic show --ids $nic --query 'ipConfigurations[].{ip:privateIPAddress,names:privateLinkConnectionProperties.fqdns}' -o json }
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $target=@('--subscription','95642268-5116-484d-9b88-7dfce8c20ce4','--resource-group','rg-infra-winmig-apac-v-chengzhiz-poc'); & $cli network vnet show @target --name vnet-southeastasia-2 --query '{prefix:addressSpace.addressPrefixes,dns:dhcpOptions.dnsServers}' -o json; & $cli network private-dns zone list @target --query "[?contains(name,'his.arc') || contains(name,'guestconfiguration')].{zone:name,links:numberOfVirtualNetworkLinks}" -o json
+
+Read Terminal
+Completed with input: {
+  "shellId": "m2-media",
+  "delay": 120
+}
+
+Edit [](), []()
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Guests -AzureCli $cli
+
+Edit []()
+
+Ran terminal command: $r=Invoke-Pester .\ex2-arc\ArcLab.Tests.ps1 -PassThru; if($r.FailedCount){exit 1}
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $c=Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; foreach ($zone in 'privatelink.his.arc.azure.com','privatelink.guestconfiguration.azure.com'){& $cli network private-dns link vnet list --subscription $c.Subscription -g $c.ResourceGroup -z $zone --query '[].{zone:name,vnet:virtualNetwork.id,link:virtualNetworkLinkState}' -o table}
+
+Read Terminal
+Completed with input: {
+  "shellId": "arc-guests",
+  "delay": 120
+}
+
+Edit [](), [](), [](), []()
+
+Read Terminal
+Completed with input: {
+  "shellId": "arc-guests",
+  "delay": 120
+}
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $c=Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; $vmId="/subscriptions/$($c.Subscription)/resourceGroups/$($c.ResourceGroup)/providers/Microsoft.Compute/virtualMachines/m2"; & $cli monitor metrics list --resource $vmId --metric 'Percentage CPU' 'Data Disk Write Bytes/sec' --interval PT1M --offset 10m --query 'value[].{counter:name.value,activity:timeseries[0].data[-5:].average}' -o json --only-show-errors
+
+Ran terminal command: $ErrorActionPreference='Stop'; $failures=@(foreach($f in Get-ChildItem .\ex2-arc -Filter '*.ps*1'){ $errors=$null; $null=[Management.Automation.Language.Parser]::ParseFile($f.FullName,[ref]$null,[ref]$errors); $errors }); if($failures.Count){$failures; exit 1}; Get-ChildItem .\ex2-arc -File | Select-Object Name,Length
+
+Edit [](), [](), []()
+
+Read Terminal
+Completed with input: {
+  "shellId": "arc-guests",
+  "delay": 150
+}
+
+Read Terminal
+Completed with input: {
+  "shellId": "arc-guests",
+  "delay": 180
+}
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $c=Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; $vmId="/subscriptions/$($c.Subscription)/resourceGroups/$($c.ResourceGroup)/providers/Microsoft.Compute/virtualMachines/m2"; & $cli monitor metrics list --resource $vmId --metric 'Data Disk Write Bytes/sec' 'Available Memory Bytes' --interval PT1M --offset 13m --query 'value[].{counter:name.value,activity:timeseries[0].data[].average}' -o json --only-show-errors
+
+Fetched [https://learn.microsoft.com/en-us/powershell/module/dnsclient/add-dnsclientnr...](https://learn.microsoft.com/en-us/powershell/module/dnsclient/add-dnsclientnrptrule?view=windowsserver2016-ps)
+Completed with input: {
+  "url": "https://learn.microsoft.com/en-us/powershell/module/dnsclient/add-dnsclientnrptrule?view=windowsserver2016-ps",
+  "max_length": 2400
+}
+
+Searched the web for `site:learn.microsoft.com WSUS IUpdateServer.GetUpdateCount() getupdatecount U...`
+Completed with input: {
+  "query": "site:learn.microsoft.com WSUS IUpdateServer.GetUpdateCount() getupdatecount UpdateScope wsus microsoft UpdateServices.Administration GetUpdateCategories Title Windows Server 2016 filter"
+}
+
+Edit [](), []()
+
+Read Terminal
+Completed with input: {
+  "shellId": "arc-guests",
+  "delay": 180
+}
+
+Read Terminal
+Completed with input: {
+  "shellId": "arc-guests",
+  "delay": 180
+}
+
+Edit [](), []()
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Report -AzureCli $cli
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $c=Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; & $cli vm run-command invoke --subscription $c.Subscription -g $c.ResourceGroup -n m2 --command-id RunPowerShellScript --scripts 'Get-WindowsFeature DHCP | Select-Object InstallState; Get-NetUDPEndpoint -LocalPort 67 | Select-Object LocalAddress,OwningProcess; if(Get-Command Get-DhcpServerv4Scope -ErrorAction SilentlyContinue){ Get-DhcpServerv4Scope | Format-List ScopeId,StartRange,EndRange,State; Get-DhcpServerv4ExclusionRange -ScopeId 192.168.0.0 | Format-Table; Get-DhcpServerv4Reservation -ScopeId 192.168.0.0 | Select-Object IPAddress }' --query 'value[].message' -o tsv
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $c=Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; $repair=@'
+$ErrorActionPreference='Stop'
+$changes=@{'LAB-DC01'=71;'LAB-WSUS01'=72;'LAB-W16-01'=81;'LAB-W16-02'=82}
+$scopes=Get-DhcpServerv4Scope
+$all=Get-VM
+foreach($entry in $changes.GetEnumerator()) {
+  $vm=Get-VM -Name $entry.Key
+  $ip='192.168.0.' + (100+$entry.Value)
+  if($vm.Notes -ne ('CSC-ArcLab/ex2 192.168.0.'+$entry.Value) -or $vm.NetworkAdapters.SwitchName -ne 'InternalNAT' -or $vm.HardDrives[0].Path -ne ('D:\CSC-ArcLab\'+$entry.Key+'\os.vhdx') -or -not ($vm.NetworkAdapters.IPAddresses -match '^192\.168\.0\.5[1-4]$')) { throw ('Unexpected current ownership or guest: '+$entry.Key) }
+  if(($all.NetworkAdapters.IPAddresses -contains $ip) -or (Test-Connection -ComputerName $ip -Quiet -Count 1) -or (Get-NetNeighbor -AddressFamily IPv4 | Where-Object {$_.IPAddress -eq $ip -and $_.State -in 'Reachable','Stale','Permanent','Delay','Probe'})) {throw ('Conflict '+$ip)}
+}
+foreach($entry in $changes.GetEnumerator()) {
+  $ip='192.168.0.'+(100+$entry.Value)
+  Set-VM -Name $entry.Key -Notes ('CSC-ArcLab/ex2 '+$ip)
+  'Assigned ex2 plan metadata: '+$entry.Key+' '+$ip
+}
+'@; & $cli vm run-command invoke --subscription $c.Subscription -g $c.ResourceGroup -n m2 --command-id RunPowerShellScript --scripts ($repair -split "`r?`n") --query 'value[].message' -o tsv
+
+Search for `192\.168\.0\.(171|172|181|182|183)\b`
+
+Edit [](), [](), []()
+
+Ran terminal command: $ErrorActionPreference='Stop'; $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Guests -AzureCli $cli; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Domain -AzureCli $cli
+
+Ran terminal command: $r=Invoke-Pester .\ex2-arc\ArcLab.Tests.ps1 -PassThru -Quiet; $r | Select-Object PassedCount,FailedCount; if($r.FailedCount){exit 1}
+
+Read Terminal
+Completed with input: {
+  "shellId": "m2-domain",
+  "delay": 150
+}
+
+Read Terminal
+Completed with input: {
+  "shellId": "m2-domain",
+  "delay": 180
+}
+
+Edit []()
+
+Ran terminal command: $ErrorActionPreference='Stop'; $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Domain -AzureCli $cli; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Wsus -AzureCli $cli
+
+Read Terminal
+Completed with input: {
+  "shellId": "m2-wsus",
+  "delay": 150
+}
+
+Edit []()
+
+Read Terminal
+Completed with input: {
+  "shellId": "m2-wsus",
+  "delay": 120
+}
+
+Read Terminal
+Completed with input: {
+  "shellId": "m2-wsus",
+  "delay": 180
+}
+
+Ask User
+Completed with input: {
+  "message": "Contoso is verified, m2 is running, and all four guests passed the domain checks. I found an approved Arc private endpoint on m2’s VNet and will test it without changing its configuration. The design calls for an operator sign-in for the first Arc registration, a dedicated onboarding identity for GPO, and a WSUS-approved update. Which items can you perform on m2 once I stage the scripts? Don’t send secrets or codes here. No paid ESU activation is planned.",
+  "requestedSchema": {
+    "properties": {
+      "interactive": {
+        "type": "string",
+        "title": "Interactive onboarding",
+        "enum": [
+          "I can run the Pilot and Gpo steps myself on m2 after staging",
+          "I can run only Pilot interactively",
+          "Leave registration and GPO onboarding staged; run all non-interactive tests"
+        ],
+        "default": "Leave registration and GPO onboarding staged; run all non-interactive tests"
+      },
+      "kb": {
+        "type": "string",
+        "title": "WSUS approval",
+        "enum": [
+          "Leave all updates unapproved and uninstalled",
+          "I will provide an approved KB after reviewing WSUS"
+        ],
+        "default": "Leave all updates unapproved and uninstalled"
+      }
+    }
+  }
+}
+
+Read Terminal
+Completed with input: {
+  "shellId": "m2-wsus",
+  "delay": 120
+}
+
+Edit [](), [](), [](), []()
+
+Read Terminal
+Completed with input: {
+  "shellId": "m2-wsus",
+  "delay": 180
+}
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $c=Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; $vmId="/subscriptions/$($c.Subscription)/resourceGroups/$($c.ResourceGroup)/providers/Microsoft.Compute/virtualMachines/m2"; & $cli monitor metrics list --resource $vmId --metric 'Data Disk Write Bytes/sec' 'Network In Total' --interval PT1M --offset 7m --query 'value[].{counter:name.value,activity:timeseries[0].data}' -o json --only-show-errors
+
+Ran terminal command: $ErrorActionPreference='Stop'; $failures=@(foreach($f in Get-ChildItem .\ex2-arc -Filter '*.ps*1'){ $errors=$null; $null=[Management.Automation.Language.Parser]::ParseFile($f.FullName,[ref]$null,[ref]$errors); $errors }); if($failures.Count){$failures; exit 1}; $cmd = Get-Command .\ex2-arc\Invoke-ArcLabRemote.ps1; $cmd.Parameters.Keys | Select-Object -First 6; git --no-pager status --short --untracked-files=all
+
+Read Terminal
+Completed with input: {
+  "shellId": "m2-wsus",
+  "delay": 240
+}
+
+Read Terminal
+Completed with input: {
+  "shellId": "m2-wsus",
+  "delay": 300
+}
+
+Edit []()
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Sync -AzureCli $cli
+Tool execution failed with exit code 1
+
+Searched the web for `"Windows Server 2016" WSUS product category ID GUID Windows Server 2016 two c...`
+Completed with input: {
+  "query": "\"Windows Server 2016\" WSUS product category ID GUID Windows Server 2016 two categories duplicate entries Windows Server 2016 category microsoft catalog security updates"
+}
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Private -AzureCli $cli
+
+Searched the web for `Microsoft.UpdateServices.Administration.IUpdateCategory GetParentUpdateCatego...`
+Completed with input: {
+  "query": "Microsoft.UpdateServices.Administration.IUpdateCategory GetParentUpdateCategory Title Type parent product WSUS PowerShell"
+}
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step PrivateFailure -AzureCli $cli
+
+Edit []()
+
+Ran terminal command: $ErrorActionPreference='Stop'; $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Wsus -AzureCli $cli; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Baseline -AzureCli $cli
+Tool execution failed with exit code 1
+
+Edit []()
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Baseline -AzureCli $cli
+Tool execution failed with exit code 1
+
+Edit [](), []()
+
+Ran terminal command: $ErrorActionPreference='Stop'; $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; foreach($step in 'Baseline','Negative','Agent','Stage','Sync'){ .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step $step -AzureCli $cli }
+
+Read Terminal
+Completed with input: {
+  "shellId": "validate-m2",
+  "delay": 150
+}
+
+Read Terminal
+Completed with input: {
+  "shellId": "validate-m2",
+  "delay": 120
+}
+
+Ask User
+Completed with input: {
+  "message": "The four guests, domain, WSUS policy, both private DNS zones and all three failure/recovery tests passed. The agent is installed and its seven connectivity checks passed. Please run the following in elevated Windows PowerShell on m2 and complete the Microsoft sign-in for LAB-W16-01 in Contoso:\n\nSet-Location D:\\CSC-ArcLab\\ex2-arc\n.\\Invoke-ArcLab.ps1 -Step Pilot\n\nShare only the outcome, never the sign-in code. I’ll verify the registration and WSUS policy independently. WSUS is still synchronizing, so no KB is needed yet.",
+  "requestedSchema": {
+    "properties": {
+      "pilot": {
+        "type": "string",
+        "title": "Pilot result",
+        "enum": [
+          "Pilot completed; verify it",
+          "Pilot returned an error; inspect the lab evidence",
+          "I cannot run it now; leave Pilot staged"
+        ],
+        "default": "I cannot run it now; leave Pilot staged"
+      }
+    }
+  }
+}
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Verify -PilotOnly -AzureCli $cli; if($?){.\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Sync -AzureCli $cli}
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Cloud -PilotOnly -AzureCli $cli
+Tool execution failed with exit code 1
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $c=Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; $path="https://management.azure.com/subscriptions/$($c.Subscription)/resourceGroups/$($c.ResourceGroup)/providers/Microsoft.HybridCompute/machines"; & $cli rest --method get --url "${path}?api-version=2025-01-13" --subscription $c.Subscription --query "value[?starts_with(name, 'LAB-W16-')].{name:name,sku:properties.osSku,version:properties.agentVersion,Arc:properties.status,scope:properties.privateLinkScopeResourceId,license:properties.licenseProfile.esuProfile.esuEligibility}" -o json --only-show-errors
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $c=Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; $url="https://management.azure.com/subscriptions/$($c.Subscription)/resourceGroups/$($c.ResourceGroup)/providers/Microsoft.HybridCompute/machines/LAB-W16-01"; & $cli rest --method get --url "${url}?api-version=2025-01-13" --subscription $c.Subscription --query 'properties.{eligibility:licenseProfile.esuProfile.esuEligibility,assignmentState:licenseProfile.esuProfile.licenseAssignmentState,esuKeyState:licenseProfile.esuProfile.esuKeyState,edition:osEdition,patch:osProfile.windowsConfiguration.patchSettings,status:status}' -o json --only-show-errors
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $c=Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; $url="https://management.azure.com/subscriptions/$($c.Subscription)/resourceGroups/$($c.ResourceGroup)/providers/Microsoft.HybridCompute/machines/LAB-W16-01/providers/Microsoft.Maintenance/configurationAssignments?api-version=2023-09-01-preview"; & $cli rest --method get --url $url --subscription $c.Subscription --query '{links:value[].name,next:nextLink}' --only-show-errors -o json
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Report -AzureCli $cli
+
+Ask User
+Completed with input: {
+  "message": "Yes — the pilot completed. I independently confirmed LAB-W16-01 is Connected through fortazurearc, its WSUS policy is unchanged, and WSUS synchronized 162 updates. Azure reports ESU Ineligible / NotAssigned. Each guest has a different randomly generated password protected on m2. I won’t put passwords in chat. Which login method would you like for later verification? I won’t change any password automatically.",
+  "requestedSchema": {
+    "properties": {
+      "login": {
+        "type": "string",
+        "title": "Guest access from elevated PowerShell on m2",
+        "enum": [
+          "PowerShell Direct using the stored lab credentials, no password display",
+          "Also let me set my own passwords locally for Hyper-V console sign-in"
+        ],
+        "default": "Also let me set my own passwords locally for Hyper-V console sign-in"
+      }
+    }
+  }
+}
+
+Edit [](), [](), [](), [](), []()
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Cloud -PilotOnly -AzureCli $cli; if($?) {Get-ChildItem -LiteralPath .\ex2-arc\evidence -Filter '*Cloud.json' | Sort-Object Name | Select-Object -Last 1 | Get-Content -Raw}
+
+Ran terminal command: $ErrorActionPreference='Stop'; $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Sync -AzureCli $cli
+
+Ran terminal command: $ErrorActionPreference='Stop'; $file=[IO.Path]::GetTempFileName(); $pending=[IO.Path]::GetTempFileName(); try{[IO.File]::WriteAllText($pending,'sample'); [IO.File]::Replace($pending,$file,$null); [IO.File]::ReadAllText($file)}finally{if(Test-Path -LiteralPath $pending){Remove-Item -LiteralPath $pending}; Remove-Item -LiteralPath $file}
+Tool execution failed with exit code 1
+
+Ran terminal command: $ErrorActionPreference='Stop'; $failures=@(foreach($f in Get-ChildItem .\ex2-arc -Filter '*.ps*1'){ $errors=$null; $null=[Management.Automation.Language.Parser]::ParseFile($f.FullName,[ref]$null,[ref]$errors); $errors }); if($failures.Count){$failures; exit 1}; (Get-Command Set-LocalUser).Parameters.Keys; $r=Invoke-Pester .\ex2-arc\ArcLab.Tests.ps1 -PassThru -Quiet; $r | Select-Object PassedCount,FailedCount; if($r.FailedCount){exit 1}
+
+Edit [](), [](), []()
+
+Ran terminal command: $ErrorActionPreference='Stop'; $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; foreach($s in 'Stage','Scan','Sync'){ .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step $s -AzureCli $cli }
+
+Ran terminal command: $ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Security; $file=[IO.Path]::GetTempFileName(); $pending=[IO.Path]::GetTempFileName(); try { $password=[guid]::NewGuid().ToString(); $secured=ConvertTo-SecureString $password -AsPlainText -Force; if($password -cne [pscredential]::new('repeat',$secured).GetNetworkCredential().Password) { throw 'comparison failed' }; $protected=[Security.Cryptography.ProtectedData]::Protect([Text.Encoding]::UTF8.GetBytes($password),$null,'LocalMachine'); [IO.File]::WriteAllBytes($pending,$protected); [IO.File]::Replace($pending,$file,"$pending.previous"); $check=[Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes($file),$null,'LocalMachine'); if ([Text.Encoding]::UTF8.GetString($check) -cne $password){throw 'credential mismatch'}; 'Protected replacement and confirmation PASS' } finally {foreach($tmp in $file,$pending,"$pending.previous"){if(Test-Path -LiteralPath $tmp){Remove-Item -LiteralPath $tmp}}}
+
+Ran terminal command: $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step Report -AzureCli $cli
+Tool execution failed with exit code 1
+
+Ran terminal command: Get-Command Enter-PSSession -Syntax | Select-String -Pattern 'VMName'; $cmd=Get-Command .\ex2-arc\Invoke-ArcLab.ps1; $cmd.Parameters['GuestName'].Attributes | Where-Object {$_ -is [Management.Automation.ValidateSetAttribute]} | ForEach-Object ValidValues; $r=Invoke-Pester .\ex2-arc\ArcLab.Tests.ps1 -PassThru -Quiet; $r | Select-Object PassedCount,FailedCount; if($r.FailedCount){exit 1}
+
+Edit [](), [](), []()
+
+Ran terminal command: $ErrorActionPreference='Stop'; $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; foreach($s in 'Sync','Report','Stage'){ .\ex2-arc\Invoke-ArcLabRemote.ps1 -Step $s -AzureCli $cli }
+
+Ran terminal command: $ErrorActionPreference='Stop'; $failures=@(foreach($f in Get-ChildItem .\ex2-arc -Filter '*.ps*1'){ $errors=$null; $null=[Management.Automation.Language.Parser]::ParseFile($f.FullName,[ref]$null,[ref]$errors); $errors }); if($failures.Count){$failures; exit 1}; $r=Invoke-Pester .\ex2-arc\ArcLab.Tests.ps1 -PassThru -Quiet; $r | Select-Object PassedCount,FailedCount; if($r.FailedCount){exit 1}; git --no-pager status --short -uall
+
+Edit []()
+
+Ran terminal command: $ErrorActionPreference='Stop'; $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $c=Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; $check=@'
+$ErrorActionPreference='Stop'
+$files=Get-ChildItem -LiteralPath D:\CSC-ArcLab\ex2-arc -File
+foreach ($f in $files) { '{0} {1}' -f $f.Name,(Get-FileHash -LiteralPath $f.FullName).Hash }
+'@; $lines=& $cli vm run-command invoke --subscription $c.Subscription -g $c.ResourceGroup -n m2 --command-id RunPowerShellScript --scripts ($check -split "`r?`n") --query 'value[].message' -o tsv; if($LASTEXITCODE){throw 'Host verification failed'}; $files=Get-ChildItem .\ex2-arc -File | Where-Object {$_.Name -ne 'ArcLab.Tests.ps1' -and $_.Extension -in '.ps1','.psm1','.psd1','.xml'}; foreach($f in $files){ if($lines -notcontains ('{0} {1}' -f $f.Name,(Get-FileHash -LiteralPath $f.FullName).Hash)){throw "Remote mismatch: $($f.Name)"} }; "Remote toolkit hashes match: $($files.Count) files"
+Tool execution failed with exit code 1
+
+Ran terminal command: $c=Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; $c.Guests | ForEach-Object OS; Get-ChildItem .\ex2-arc -File | Where-Object Extension -in '.ps1','.psm1','.psd1','.md','.xml' | Select-String -Pattern '\s+$' | Select-Object -First 10 Path,LineNumber; git --no-pager diff --check; git --no-pager status --short
+
+Ran terminal command: $ErrorActionPreference='Stop'; $cli=Join-Path $HOME '.copilot\session-state\e25e7416-3f55-468d-83f1-9042367fdd26\files\AzureCLI\bin\az.cmd'; $c=Import-PowerShellDataFile .\ex2-arc\ArcLab.psd1; $check=@'
+$ErrorActionPreference='Stop'
+$files=Get-ChildItem -LiteralPath D:\CSC-ArcLab\ex2-arc -File
+foreach ($f in $files) { '{0} {1}' -f $f.Name,(Get-FileHash -LiteralPath $f.FullName).Hash }
+'@; $lines=& $cli vm run-command invoke --subscription $c.Subscription -g $c.ResourceGroup -n m2 --command-id RunPowerShellScript --scripts ($check -split "`r?`n") --query 'value[].message' -o tsv; if($LASTEXITCODE){throw 'Host verification failed'}; $files=Get-ChildItem .\ex2-arc -File | Where-Object {$_.Name -notin 'ArcLab.Tests.ps1','Invoke-ArcLabRemote.ps1' -and $_.Extension -in '.ps1','.psm1','.psd1','.xml'}; foreach($f in $files){ if($lines -notcontains ('{0} {1}' -f $f.Name,(Get-FileHash -LiteralPath $f.FullName).Hash)){throw "Remote mismatch: $($f.Name)"}; "MATCH $($f.Name)" }; "Remote toolkit hashes match: $($files.Count) host files"
+
+**Yes, the Azure Arc pilot completed successfully!** I independently verified the registration in Azure and inside LAB-W16-01.
+
+### 1. Lab deployment status
+
+| Virtual machine | IP address | Status |
+|---|---|---|
+| LAB-DC01 | 192.168.0.171 | ✅ AD DS and DNS |
+| LAB-WSUS01 | 192.168.0.172 | ✅ WSUS synchronized |
+| LAB-W16-01 | 192.168.0.181 | ✅ Azure Arc connected |
+| LAB-W16-02 | 192.168.0.182 | ✅ Domain joined; Arc GPO onboarding pending |
+
+All four VMs are running on **m2**.
+
+### 2. Set your own login passwords
+
+Each VM has an independently generated, encrypted password. I have deployed a password-management feature to m2 so you can choose your own passwords without exposing them in chat.
+
+Run these commands in **Administrator Windows PowerShell on m2**:
+
+```powershell
+Set-Location D:\CSC-ArcLab\ex2-arc
+
+.\Invoke-ArcLab.ps1 -Step ChangePassword -GuestName LAB-W16-01
+
+.\Invoke-ArcLab.ps1 -Step ChangePassword -GuestName LAB-W16-02
+
+.\Invoke-ArcLab.ps1 -Step ChangePassword -GuestName LAB-WSUS01
+
+.\Invoke-ArcLab.ps1 -Step ChangePassword -GuestName LAB-DC01
+```
+
+Each command prompts you twice. Choose a unique password of at least 14 characters that satisfies Windows password policy.
+
+Then open **Hyper-V Manager → VM → Connect** and use:
+
+| VM | Username |
+|---|---|
+| LAB-W16-01 | `.\Administrator` |
+| LAB-W16-02 | `.\Administrator` |
+| LAB-WSUS01 | `.\Administrator` |
+| LAB-DC01 | `CSCLAB\Administrator` |
+
+No passwords have been changed yet. The live password-change operation remains for you to perform.
+
+### 3. Access without changing passwords
+
+You can also enter any guest directly from m2:
+
+```powershell
+.\Invoke-ArcLab.ps1 -Step Console -GuestName LAB-W16-01
+```
+
+Return to m2 using `Exit-PSSession`.
+
+### 4. Experiment results
+
+| Experiment | Result |
+|---|---|
+| Nested Hyper-V deployment | ✅ PASS |
+| AD domain and DNS | ✅ PASS |
+| WSUS synchronization | ✅ 162 updates |
+| Both WSUS clients reporting | ✅ PASS |
+| Azure Arc agent 1.71.03627.3635 | ✅ PASS |
+| Arc Private Link through `fortazurearc` | ✅ PASS |
+| Public Entra connectivity failure and recovery | ✅ PASS |
+| Private DNS failure and recovery | ✅ PASS |
+| WSUS connectivity failure and recovery | ✅ PASS |
+| WSUS policy preservation after Arc onboarding | ✅ PASS |
+| ESU eligibility | ⚠️ Ineligible / NotAssigned |
+| GPO-based Arc onboarding | Pending onboarding identity |
+| Approved KB installation | Pending your approval |
+
+**Important:** Azure Arc registration is successful, but ESU activation is separate. Azure currently reports Windows Server 2016 Datacenter Evaluation as ineligible. No paid ESU license was activated.
+
+### 5. Scripts and evidence
+
+- [Complete experiment runbook]()
+- [All experiment scripts]()
+- [Azure Arc pilot evidence]()
+
+All nine host deployment files were verified against their copies on m2. Seven automated tests passed.
+
+You can review the recorded experiment results on m2 anytime:
+
+```powershell
+Set-Location D:\CSC-ArcLab\ex2-arc
+.\Invoke-ArcLab.ps1 -Step Report
+```
+
+**The lab remains deployed and running for your verification.** Azure compute charges continue while m2 is running.
+
+User:  #attachment:Pasted Image now only Window Server 2016 named LAB-W16-01 was Azure Arc onboarding already, how to onboard LAB-W16-02 by GPO-based policy step by step in detail manully, just list the steps in detail, don't do any operation.
+
+Copilot: # Manual Guide: Onboard LAB-W16-02 to Azure Arc using Group Policy
+
+**No operations have been performed.** The following is a manual, step-by-step procedure for your existing experiment environment.
+
+Based on your screenshot, **LAB-W16-01 is successfully connected to Azure Arc**, using Connected Machine Agent version `1.71.03627.3635`.
+
+The next experiment is to automatically onboard **LAB-W16-02 through Active Directory Group Policy (GPO)** without requiring interactive Azure authentication on that server.
+
+---
+
+# 1. Experiment architecture
+
+The following architecture represents your existing deployed environment.
+
+```text
+                   Microsoft Azure
+   ┌─────────────────────────────────────────┐
+   │ Microsoft Entra ID                      │
+   │                                         │
+   │ Service Principal                       │
+   │ CSC-LAB-ARC-ONBOARD                     │
+   │             │                           │
+   │             ▼                           │
+   │ Azure Connected Machine Onboarding      │
+   │             │                           │
+   │             ▼                           │
+   │ Azure Arc Machines                      │
+   │ ├── LAB-W16-01  Connected (Manual)      │
+   │ └── LAB-W16-02  Target (GPO)            │
+   │                                         │
+   │ Private Link Scope: fortazurearc        │
+   └───────────────────┬─────────────────────┘
+                       │ HTTPS 443
+                       │
+   ┌───────────────────┴─────────────────────┐
+   │ Azure VM: m2 — Nested Hyper-V Host      │
+   │                                         │
+   │ InternalNAT: 192.168.0.0/24             │
+   │                                         │
+   │  ┌───────────────────────────────────┐  │
+   │  │ LAB-DC01                          │  │
+   │  │ 192.168.0.171                     │  │
+   │  │ AD DS + DNS + GPO                 │  │
+   │  │ \\LAB-DC01\ArcOnboarding          │  │
+   │  └──────────────┬────────────────────┘  │
+   │                 │ Group Policy          │
+   │                 ▼                       │
+   │  ┌───────────────────────────────────┐  │
+   │  │ LAB-W16-02                        │  │
+   │  │ 192.168.0.182                     │  │
+   │  │ Automatic Arc onboarding          │  │
+   │  └──────────────┬────────────────────┘  │
+   │                 │ TCP 8530              │
+   │                 ▼                       │
+   │  ┌───────────────────────────────────┐  │
+   │  │ LAB-WSUS01                        │  │
+   │  │ 192.168.0.172                     │  │
+   │  │ Windows Update delivery           │  │
+   │  └───────────────────────────────────┘  │
+   └─────────────────────────────────────────┘
+```
+
+The objective is to demonstrate that:
+
+- Azure Arc Agent can be automatically installed through GPO.
+- Azure Arc registration can occur without interactive user authentication.
+- Azure Arc Private Link continues working.
+- Existing WSUS update management remains unchanged.
+- LAB-W16-01 remains unaffected.
+- Azure Arc registration does not automatically activate paid ESU.
+
+---
+
+# 2. Existing environment information
+
+Use the following values throughout this guide.
+
+## 2.1 Azure configuration
+
+| Parameter | Value |
+|---|---|
+| Azure directory | Contoso |
+| Tenant domain | MngEnvMCAP400868.onmicrosoft.com |
+| Tenant ID | `0e478cd4-3e52-496d-ac3a-419ca58ba7ac` |
+| Subscription ID | `95642268-5116-484d-9b88-7dfce8c20ce4` |
+| Resource group | `rg-infra-winmig-apac-v-chengzhiz-poc` |
+| Azure region | Southeast Asia |
+| Region code | `southeastasia` |
+| Private Link Scope | `fortazurearc` |
+| Azure Hyper-V host | m2 |
+
+## 2.2 Active Directory configuration
+
+| Parameter | Value |
+|---|---|
+| Domain name | `csc-lab.test` |
+| NetBIOS domain | `CSCLAB` |
+| Domain controller | LAB-DC01 |
+| Domain administrator | `CSCLAB\Administrator` |
+| Target computer | LAB-W16-02 |
+| Target OU | Arc-Pilot |
+| Deployment share | `\\LAB-DC01\ArcOnboarding` |
+| New service principal | `CSC-LAB-ARC-ONBOARD` |
+
+## 2.3 Server information
+
+| Server | IP address | Purpose |
+|---|---|---|
+| LAB-DC01 | 192.168.0.171 | AD DS, DNS, GPO |
+| LAB-WSUS01 | 192.168.0.172 | WSUS |
+| LAB-W16-01 | 192.168.0.181 | Manual Arc onboarding |
+| LAB-W16-02 | 192.168.0.182 | GPO Arc onboarding |
+
+---
+
+# 3. Overall implementation sequence
+
+| Phase | Activity | Execution location |
+|---|---|---|
+| 1 | Verify Azure prerequisites | Azure Portal |
+| 2 | Create service principal | Azure Portal |
+| 3 | Assign Azure RBAC permissions | Azure Portal |
+| 4 | Verify Active Directory OU | LAB-DC01 |
+| 5 | Verify target server prerequisites | LAB-W16-02 |
+| 6 | Create deployment network share | LAB-DC01 |
+| 7 | Download Microsoft GPO deployment package | LAB-DC01 |
+| 8 | Download Azure Arc Agent MSI | LAB-DC01 |
+| 9 | Generate Azure Arc onboarding GPO | LAB-DC01 |
+| 10 | Configure GPO security filtering | LAB-DC01 |
+| 11 | Link GPO to Arc-Pilot OU | LAB-DC01 |
+| 12 | Apply Group Policy | LAB-W16-02 |
+| 13 | Verify automatic agent installation | LAB-W16-02 |
+| 14 | Verify Azure Arc registration | Azure Portal |
+| 15 | Verify Private Link and WSUS | LAB-W16-02 |
+| 16 | Verify ESU eligibility | Azure Portal |
+| 17 | Disable onboarding GPO and retire credentials | LAB-DC01 / Azure Portal |
+
+---
+
+# Phase 1 — Verify Azure prerequisites
+
+## Step 1.1 — Sign in to Azure Portal
+
+Open:
+
+https://portal.azure.com
+
+Click your account icon in the upper-right corner.
+
+Confirm the current directory is:
+
+```text
+Contoso
+MngEnvMCAP400868.onmicrosoft.com
+```
+
+## Step 1.2 — Verify Azure subscription
+
+Navigate to:
+
+```text
+Azure Portal
+  → Subscriptions
+    → Microsoft Azure Sponsorship Factory
+```
+
+Confirm the subscription ID:
+
+```text
+95642268-5116-484d-9b88-7dfce8c20ce4
+```
+
+## Step 1.3 — Verify resource providers
+
+Navigate to:
+
+```text
+Subscriptions
+  → Your subscription
+    → Settings
+      → Resource providers
+```
+
+Search for the following providers individually.
+
+| Resource provider | Expected status |
+|---|---|
+| Microsoft.HybridCompute | Registered |
+| Microsoft.GuestConfiguration | Registered |
+| Microsoft.HybridConnectivity | Registered |
+
+These three providers were already registered during the previous experiment.
+
+If any provider is not registered, have an authorized subscription administrator register it before continuing.
+
+## Step 1.4 — Verify existing Private Link Scope
+
+Search Azure Portal for:
+
+```text
+Azure Arc Private Link Scopes
+```
+
+Open:
+
+```text
+fortazurearc
+```
+
+Verify:
+
+| Setting | Expected value |
+|---|---|
+| Region | Southeast Asia |
+| Private endpoint | fortazurearc |
+| Connection status | Approved |
+| Public network access | Disabled |
+
+Copy the following resource ID for later use:
+
+```text
+/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.HybridCompute/privateLinkScopes/fortazurearc
+```
+
+**Important:** Reuse the existing Private Link Scope. Do not create another private endpoint or DNS zone for this experiment.
+
+---
+
+# Phase 2 — Create a dedicated service principal
+
+Unlike manual onboarding, GPO-based onboarding cannot depend on a user entering an authentication code on each server.
+
+Microsoft's GPO deployment solution uses a service principal for noninteractive authentication.
+
+## Step 2.1 — Open App registrations
+
+Navigate to:
+
+```text
+Azure Portal
+  → Microsoft Entra ID
+    → App registrations
+      → New registration
+```
+
+## Step 2.2 — Register an application
+
+Enter the following settings:
+
+| Field | Value |
+|---|---|
+| Name | `CSC-LAB-ARC-ONBOARD` |
+| Supported account types | Accounts in this organizational directory only |
+| Redirect URI | Leave empty |
+
+Click **Register**.
+
+## Step 2.3 — Record application information
+
+After registration, open the application's **Overview** page.
+
+Record:
+
+| Field | Purpose |
+|---|---|
+| Application (client) ID | Service principal authentication |
+| Directory (tenant) ID | Azure tenant |
+| Object ID | Application identification |
+
+Example:
+
+```text
+Application name:
+CSC-LAB-ARC-ONBOARD
+
+Application (client) ID:
+xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+
+Directory (tenant) ID:
+0e478cd4-3e52-496d-ac3a-419ca58ba7ac
+```
+
+**Use the Application (client) ID, not the Object ID, when configuring the onboarding GPO.**
+
+## Step 2.4 — Create a client secret
+
+Navigate to:
+
+```text
+CSC-LAB-ARC-ONBOARD
+  → Certificates & secrets
+    → Client secrets
+      → New client secret
+```
+
+Enter:
+
+| Setting | Recommended value |
+|---|---|
+| Description | `CSC-Arc-GPO-Lab` |
+| Expiration | Shortest organizationally approved duration |
+
+Click **Add**.
+
+Immediately copy the **Value**, not the Secret ID, into an approved password manager.
+
+Do not save the value in:
+
+- GitHub.
+- PowerShell script files.
+- Plain-text configuration files.
+- Group Policy startup scripts.
+- Chat messages.
+- Screenshots.
+
+You will need it during Phase 9.
+
+> If your Contoso account cannot create app registrations, request assistance from the Entra administrator. Azure subscription Owner permissions do not necessarily grant Entra application registration permissions.
+
+---
+
+# Phase 3 — Assign Azure RBAC permissions
+
+## Step 3.1 — Open the target resource group
+
+Navigate to:
+
+```text
+Azure Portal
+  → Resource groups
+    → rg-infra-winmig-apac-v-chengzhiz-poc
+      → Access control (IAM)
+```
+
+## Step 3.2 — Add role assignment
+
+Click:
+
+```text
++ Add
+  → Add role assignment
+```
+
+Search for the following built-in role:
+
+```text
+Azure Connected Machine Onboarding
+```
+
+Select it and click **Next**.
+
+## Step 3.3 — Select the service principal
+
+Under **Members**:
+
+1. Select **User, group, or service principal**.
+2. Click **+ Select members**.
+3. Search for:
+
+   ```text
+   CSC-LAB-ARC-ONBOARD
+   ```
+
+4. Select the application.
+5. Click **Select**.
+6. Click **Review + assign**.
+7. Click **Review + assign** again.
+
+## Step 3.4 — Verify the assignment
+
+Navigate to:
+
+```text
+Access control (IAM)
+  → Role assignments
+```
+
+Search for:
+
+```text
+CSC-LAB-ARC-ONBOARD
+```
+
+Expected result:
+
+| Member | Role | Scope |
+|---|---|---|
+| CSC-LAB-ARC-ONBOARD | Azure Connected Machine Onboarding | Target resource group |
+
+Allow several minutes for RBAC propagation.
+
+Because your Private Link Scope is in the same resource group, also confirm that the onboarding identity has the required access to associate machines with `fortazurearc`.
+
+Do not assign broad Contributor or Owner permissions merely to resolve an onboarding error.
+
+---
+
+# Phase 4 — Verify Active Directory OU configuration
+
+**Execution location: LAB-DC01**
+
+## Step 4.1 — Connect to the domain controller
+
+On m2:
+
+```text
+Hyper-V Manager
+  → LAB-DC01
+    → Connect
+```
+
+Sign in using:
+
+```text
+CSCLAB\Administrator
+```
+
+Use your lab domain administrator password.
+
+## Step 4.2 — Open Active Directory Users and Computers
+
+Press `Windows + R`.
+
+Enter:
+
+```text
+dsa.msc
+```
+
+Expand:
+
+```text
+csc-lab.test
+  └── CSC-LAB
+      ├── Arc-Pilot
+      ├── Arc-Wave1
+      └── Arc-Excluded
+```
+
+Select **Arc-Pilot**.
+
+You should see:
+
+```text
+LAB-W16-01
+LAB-W16-02
+```
+
+These two computer objects were placed in this OU during the original lab deployment.
+
+## Step 4.3 — Verify using PowerShell
+
+Open Windows PowerShell as Administrator on LAB-DC01.
+
+```powershell
+Import-Module ActiveDirectory
+
+Get-ADComputer -Identity LAB-W16-02 `
+    -Properties OperatingSystem,DistinguishedName |
+    Select-Object Name,OperatingSystem,DistinguishedName
+```
+
+Expected result:
+
+```text
+Name              : LAB-W16-02
+OperatingSystem   : Windows Server 2016 Datacenter Evaluation
+DistinguishedName : CN=LAB-W16-02,OU=Arc-Pilot,OU=CSC-LAB,DC=csc-lab,DC=test
+```
+
+### Important design consideration
+
+Both servers are in the same OU.
+
+Therefore, you must configure **GPO security filtering** to ensure that only LAB-W16-02 receives the onboarding policy.
+
+Do not apply the new onboarding GPO to every computer in Arc-Pilot.
+
+---
+
+# Phase 5 — Verify LAB-W16-02 prerequisites
+
+**Execution location: LAB-W16-02**
+
+Before deploying the GPO, establish a baseline.
+
+## Step 5.1 — Check computer and domain information
+
+Open Windows PowerShell as Administrator.
+
+```powershell
+hostname
+
+Get-CimInstance Win32_ComputerSystem |
+    Select-Object Name,Domain,PartOfDomain
+```
+
+Expected:
+
+```text
+Name         : LAB-W16-02
+Domain       : csc-lab.test
+PartOfDomain : True
+```
+
+## Step 5.2 — Verify domain trust
+
+```powershell
+Test-ComputerSecureChannel -Verbose
+```
+
+Expected:
+
+```text
+True
+```
+
+Also run:
+
+```powershell
+nltest /dsgetdc:csc-lab.test
+```
+
+The domain controller should be LAB-DC01.
+
+## Step 5.3 — Verify network configuration
+
+```powershell
+ipconfig /all
+```
+
+Expected configuration:
+
+| Parameter | Value |
+|---|---|
+| IP address | 192.168.0.182 |
+| Subnet mask | 255.255.255.0 |
+| Default gateway | 192.168.0.1 |
+| DNS server | 192.168.0.171 |
+
+## Step 5.4 — Verify Azure public endpoints
+
+```powershell
+Test-NetConnection login.microsoftonline.com -Port 443
+
+Test-NetConnection management.azure.com -Port 443
+
+Test-NetConnection pas.windows.net -Port 443
+```
+
+Expected for each:
+
+```text
+TcpTestSucceeded : True
+```
+
+## Step 5.5 — Verify Azure Arc Private Link DNS
+
+```powershell
+Resolve-DnsName gbl.his.arc.azure.com -Type A
+
+Resolve-DnsName sea.his.arc.azure.com -Type A
+
+Resolve-DnsName southeastasia-ats.his.arc.azure.com -Type A
+
+Resolve-DnsName agentserviceapi.guestconfiguration.azure.com -Type A
+
+Resolve-DnsName southeastasia-gas.guestconfiguration.azure.com -Type A
+```
+
+Expected addresses for your existing private endpoint:
+
+| Endpoint | Expected private IP |
+|---|---|
+| gbl.his.arc.azure.com | 172.16.0.4 |
+| sea.his.arc.azure.com | 172.16.0.5 |
+| southeastasia-ats.his.arc.azure.com | 172.16.0.6 |
+| agentserviceapi.guestconfiguration.azure.com | 172.16.0.7 |
+| southeastasia-gas.guestconfiguration.azure.com | 172.16.0.8 |
+
+Test HTTPS connectivity:
+
+```powershell
+Test-NetConnection gbl.his.arc.azure.com -Port 443
+
+Test-NetConnection sea.his.arc.azure.com -Port 443
+
+Test-NetConnection agentserviceapi.guestconfiguration.azure.com -Port 443
+```
+
+All should return `True`.
+
+## Step 5.6 — Verify that Arc Agent is not installed
+
+```powershell
+Test-Path "$env:ProgramFiles\AzureConnectedMachineAgent\azcmagent.exe"
+```
+
+Expected before onboarding:
+
+```text
+False
+```
+
+Also check:
+
+```powershell
+Get-Service himds -ErrorAction SilentlyContinue
+```
+
+There should be no existing Azure Connected Machine Agent service.
+
+Do not manually install the agent. The purpose of this experiment is to prove that GPO installs it automatically.
+
+## Step 5.7 — Record existing WSUS policy
+
+```powershell
+Get-ItemProperty `
+    "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" |
+    Select-Object WUServer,WUStatusServer
+```
+
+```powershell
+Get-ItemProperty `
+    "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" |
+    Select-Object UseWUServer,AUOptions,NoAutoUpdate
+```
+
+Expected:
+
+```text
+WUServer       : http://LAB-WSUS01.csc-lab.test:8530
+WUStatusServer : http://LAB-WSUS01.csc-lab.test:8530
+
+UseWUServer    : 1
+AUOptions      : 2
+NoAutoUpdate   : 0
+```
+
+Take a screenshot for your **before-onboarding evidence**.
+
+---
+
+# Phase 6 — Create the Arc deployment network share
+
+**Execution location: LAB-DC01**
+
+The Microsoft GPO onboarding solution requires a network share containing the Arc Agent installer, deployment scripts and protected onboarding configuration.
+
+## Step 6.1 — Create a folder
+
+On LAB-DC01, open File Explorer.
+
+Create:
+
+```text
+C:\ArcOnboarding
+```
+
+## Step 6.2 — Configure sharing
+
+Right-click the folder.
+
+Select:
+
+```text
+Properties
+  → Sharing
+    → Advanced Sharing
+```
+
+Enable:
+
+```text
+Share this folder
+```
+
+Enter:
+
+```text
+Share name: ArcOnboarding
+```
+
+The resulting UNC path should be:
+
+```text
+\\LAB-DC01\ArcOnboarding
+```
+
+## Step 6.3 — Configure share permissions
+
+Click **Permissions**.
+
+Remove unnecessary `Everyone` access.
+
+For this targeted lab, configure the following:
+
+| Account | Share permissions |
+|---|---|
+| CSCLAB\Domain Admins | Full Control |
+| CSCLAB\Domain Controllers | Change and Read |
+| CSCLAB\LAB-W16-02$ | Change and Read |
+
+To add a computer account:
+
+1. Click **Add**.
+2. Click **Object Types**.
+3. Enable **Computers**.
+4. Enter `LAB-W16-02`.
+5. Click **Check Names**.
+6. Click **OK**.
+
+Microsoft's general deployment guidance uses Domain Computers for large-scale deployment. For this single-machine experiment, restrict the share to the target computer instead.
+
+## Step 6.4 — Configure NTFS permissions
+
+Navigate to:
+
+```text
+Properties
+  → Security
+    → Advanced
+```
+
+Ensure the deployment administrator and SYSTEM retain Full Control.
+
+The intended effective permissions are:
+
+| Folder | Target computer permissions |
+|---|---|
+| Root ArcOnboarding directory | Read and traverse |
+| AzureArcDeploy | Read and Execute |
+| AzureArcLogging | Modify |
+
+The official deployment package creates and configures the deployment and reporting subfolders during Phase 9.
+
+Verify the resulting permissions afterward. Target computers must not be able to modify deployment scripts, installers or protected configuration.
+
+## Step 6.5 — Verify the network share
+
+On LAB-W16-02:
+
+```powershell
+Test-NetConnection LAB-DC01.csc-lab.test -Port 445
+```
+
+Expected:
+
+```text
+TcpTestSucceeded : True
+```
+
+Remember that the GPO deployment task runs using the **computer's security context**, not necessarily the account you use for interactive testing.
+
+---
+
+# Phase 7 — Download the official Microsoft Arc GPO package
+
+**Execution location: LAB-DC01**
+
+Microsoft provides an official deployment solution for Azure Arc onboarding through Group Policy.
+
+Official documentation:
+
+[Connect machines at scale using Group Policy with PowerShell](https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-group-policy-powershell)
+
+GitHub repository:
+
+https://github.com/Azure/ArcEnabledServersGroupPolicy
+
+## Step 7.1 — Download the release
+
+For consistency with the existing lab toolkit, use release **1.0.11**:
+
+[Download ArcEnabledServersGroupPolicy_v1.0.11.zip](https://github.com/Azure/ArcEnabledServersGroupPolicy/releases/download/1.0.11/ArcEnabledServersGroupPolicy_v1.0.11.zip)
+
+Download it to:
+
+```text
+C:\Temp\ArcEnabledServersGroupPolicy_v1.0.11.zip
+```
+
+## Step 7.2 — Verify the package hash
+
+```powershell
+Get-FileHash `
+    C:\Temp\ArcEnabledServersGroupPolicy_v1.0.11.zip `
+    -Algorithm SHA256
+```
+
+Expected SHA-256 for this release:
+
+```text
+E6F1B279474CDA2E3CE1D8D52181B267A1C41163E64DD49D5CD23414B0D8C66E
+```
+
+Do not continue if the hash differs.
+
+## Step 7.3 — Extract the package
+
+Extract the ZIP into:
+
+```text
+C:\ArcGPO
+```
+
+Locate the directory containing these files:
+
+```text
+C:\ArcGPO\
+    ├── DeployGPO.ps1
+    ├── EnableAzureArc.ps1
+    ├── AzureArcDeployment.psm1
+    ├── ArcGPO\
+    └── Other supporting files
+```
+
+The ZIP may contain an additional version-numbered parent directory. Preserve the supplied internal directory structure.
+
+## Step 7.4 — Understand the deployment files
+
+| File | Purpose |
+|---|---|
+| DeployGPO.ps1 | Generates and imports the onboarding GPO |
+| EnableAzureArc.ps1 | Performs automatic guest onboarding |
+| AzureArcDeployment.psm1 | Supporting deployment and credential-protection functions |
+| ArcGPO folder | Group Policy backup and scheduled-task configuration |
+
+---
+
+# Phase 8 — Download the Azure Connected Machine Agent
+
+**Execution location: LAB-DC01**
+
+## Step 8.1 — Download the MSI package
+
+Open:
+
+https://aka.ms/AzureConnectedMachineAgent
+
+Save the installer as:
+
+```text
+C:\ArcOnboarding\AzureConnectedMachineAgent.msi
+```
+
+The exact filename is important.
+
+## Step 8.2 — Verify the digital signature
+
+```powershell
+Get-AuthenticodeSignature `
+    "C:\ArcOnboarding\AzureConnectedMachineAgent.msi" |
+    Select-Object Status,SignerCertificate
+```
+
+Expected:
+
+```text
+Status : Valid
+```
+
+Confirm that the signer is Microsoft Corporation.
+
+## Step 8.3 — Confirm the installer is available
+
+On LAB-DC01:
+
+```powershell
+Get-ChildItem C:\ArcOnboarding
+```
+
+At this stage, the folder should contain:
+
+```text
+AzureConnectedMachineAgent.msi
+```
+
+Do not manually create the package's generated onboarding configuration files.
+
+---
+
+# Phase 9 — Generate the Azure Arc onboarding GPO
+
+**Execution location: LAB-DC01**
+
+This is the most important configuration step.
+
+You will manually run Microsoft's official deployment script to generate an onboarding GPO. The GPO will not yet be linked to the target OU.
+
+## Step 9.1 — Open elevated Windows PowerShell
+
+Sign in to LAB-DC01 using the authorized lab domain administrator account.
+
+Open **Windows PowerShell as Administrator**.
+
+Navigate to the directory containing the extracted deployment script.
+
+For example:
+
+```powershell
+Set-Location C:\ArcGPO
+```
+
+Confirm the script exists:
+
+```powershell
+Get-ChildItem .\DeployGPO.ps1
+```
+
+If the ZIP created an additional directory, navigate into that directory first.
+
+## Step 9.2 — Review the script parameters
+
+```powershell
+Get-Command .\DeployGPO.ps1 -Syntax
+```
+
+Confirm the package supports:
+
+```text
+DomainFQDN
+ReportServerFQDN
+ArcRemoteShare
+ServicePrincipalClientId
+ServicePrincipalSecret
+SubscriptionId
+ResourceGroup
+Location
+TenantId
+PrivateLinkScopeId
+```
+
+## Step 9.3 — Define the configuration variables
+
+Enter the following in the same elevated PowerShell session:
+
+```powershell
+$DomainFQDN = "csc-lab.test"
+
+$ReportServerFQDN = "LAB-DC01.csc-lab.test"
+
+$ArcRemoteShare = "ArcOnboarding"
+
+$SubscriptionId = "95642268-5116-484d-9b88-7dfce8c20ce4"
+
+$ResourceGroup = "rg-infra-winmig-apac-v-chengzhiz-poc"
+
+$Location = "southeastasia"
+
+$TenantId = "0e478cd4-3e52-496d-ac3a-419ca58ba7ac"
+
+$PrivateLinkScopeId = "/subscriptions/95642268-5116-484d-9b88-7dfce8c20ce4/resourceGroups/rg-infra-winmig-apac-v-chengzhiz-poc/providers/Microsoft.HybridCompute/privateLinkScopes/fortazurearc"
+```
+
+## Step 9.4 — Enter the service principal client ID
+
+Use the Application (client) ID obtained in Phase 2.
+
+```powershell
+$ServicePrincipalClientId = Read-Host `
+    "Enter CSC-LAB-ARC-ONBOARD Application Client ID"
+```
+
+## Step 9.5 — Enter the service principal secret securely
+
+```powershell
+$SecureSecret = Read-Host `
+    "Enter service principal secret" `
+    -AsSecureString
+```
+
+The secret will not be displayed while you type.
+
+## Step 9.6 — Execute Microsoft's GPO deployment script
+
+The official version 1.0.11 deployment script expects its secret parameter as a string. Supply it in memory rather than hardcoding it in a script or command history.
+
+```powershell
+$DeployParameters = @{
+    DomainFQDN               = $DomainFQDN
+    ReportServerFQDN         = $ReportServerFQDN
+    ArcRemoteShare           = $ArcRemoteShare
+    ServicePrincipalClientId = $ServicePrincipalClientId
+    SubscriptionId           = $SubscriptionId
+    ResourceGroup            = $ResourceGroup
+    Location                 = $Location
+    TenantId                 = $TenantId
+    PrivateLinkScopeId       = $PrivateLinkScopeId
+}
+
+try {
+    $DeployParameters.ServicePrincipalSecret = (
+        New-Object System.Management.Automation.PSCredential(
+            "ArcOnboarding",
+            $SecureSecret
+        )
+    ).GetNetworkCredential().Password
+
+    .\DeployGPO.ps1 @DeployParameters
+}
+finally {
+    $DeployParameters.Remove("ServicePrincipalSecret")
+    Remove-Variable SecureSecret -ErrorAction SilentlyContinue
+}
+```
+
+Do not print the parameter collection while it contains the secret.
+
+### Why PrivateLinkScopeId is essential
+
+Your environment already uses Azure Arc Private Link.
+
+Therefore, the automated onboarding configuration must include:
+
+```text
+PrivateLinkScopeId = fortazurearc resource ID
+```
+
+Otherwise, the agent may attempt registration without the required private scope association.
+
+## Step 9.7 — Verify the generated GPO
+
+Run:
+
+```powershell
+Get-GPO -All |
+    Where-Object {
+        $_.DisplayName -like "*Azure Arc Servers*"
+    } |
+    Select-Object DisplayName,Id,GpoStatus
+```
+
+Expected GPO name pattern:
+
+```text
+[MSFT] Azure Arc Servers Onboarding<timestamp>
+```
+
+For example:
+
+```text
+[MSFT] Azure Arc Servers Onboarding20261224093000
+```
+
+The timestamp will be different in your environment.
+
+## Step 9.8 — Verify generated deployment folders
+
+```powershell
+Get-ChildItem C:\ArcOnboarding -Recurse |
+    Select-Object FullName
+```
+
+Expected structure:
+
+```text
+C:\ArcOnboarding
+│
+├── AzureConnectedMachineAgent.msi
+│
+├── AzureArcDeploy
+│   ├── AzureConnectedMachineAgent.msi
+│   ├── EnableAzureArc.ps1
+│   ├── AzureArcDeployment.psm1
+│   ├── ArcInfo.json
+│   └── encryptedServicePrincipalSecret
+│
+└── AzureArcLogging
+```
+
+Verify that the files exist without displaying their credential-bearing contents.
+
+**Do not proceed if the deployment package reports errors or the generated files are incomplete.**
+
+---
+
+# Phase 10 — Configure GPO security filtering
+
+**Execution location: LAB-DC01**
+
+This step prevents LAB-W16-01 and other unintended computers from receiving the onboarding policy.
+
+## Step 10.1 — Open Group Policy Management
+
+Press `Windows + R`.
+
+Enter:
+
+```text
+gpmc.msc
+```
+
+Navigate to:
+
+```text
+Group Policy Management
+  → Forest: csc-lab.test
+    → Domains
+      → csc-lab.test
+        → Group Policy Objects
+```
+
+Locate the newly generated GPO:
+
+```text
+[MSFT] Azure Arc Servers Onboarding<timestamp>
+```
+
+## Step 10.2 — Configure Security Filtering
+
+Select the GPO.
+
+Open the **Scope** tab.
+
+Under **Security Filtering**, click **Add**.
+
+1. Select **Object Types**.
+2. Enable **Computers**.
+3. Enter:
+
+   ```text
+   LAB-W16-02
+   ```
+
+4. Click **Check Names**.
+5. Click **OK**.
+
+## Step 10.3 — Restrict Authenticated Users permissions
+
+The default configuration may include:
+
+```text
+Authenticated Users
+```
+
+You must prevent this group from applying the onboarding GPO while preserving required read permissions.
+
+Navigate to:
+
+```text
+Delegation
+  → Advanced
+```
+
+Configure the following effective permissions:
+
+| Security principal | Read | Apply group policy |
+|---|---|---|
+| Authenticated Users | Allow | Not selected |
+| LAB-W16-02$ | Allow | Allow |
+
+Preserve existing administrative permissions.
+
+**Do not explicitly Deny Apply Group Policy to Authenticated Users.** LAB-W16-02 is also an authenticated computer, and an explicit Deny could override its Allow permission.
+
+After configuration, the GPO's Security Filtering section should identify LAB-W16-02 as the intended target.
+
+## Step 10.4 — Inspect the generated scheduled task
+
+Right-click the new GPO and select **Edit**.
+
+Navigate to:
+
+```text
+Computer Configuration
+  → Preferences
+    → Control Panel Settings
+      → Scheduled Tasks
+```
+
+Look for:
+
+```text
+Arc Agent Installation
+```
+
+Inspect its properties without changing them.
+
+Confirm that:
+
+- The task is configured for computer-side execution.
+- The deployment references the intended LAB-DC01 share.
+- The agent installation script is the official Microsoft package script.
+- There is no manually embedded plaintext service principal secret.
+
+Close Group Policy Management Editor.
+
+---
+
+# Phase 11 — Link the GPO to the Arc-Pilot OU
+
+**Execution location: LAB-DC01**
+
+In Group Policy Management, navigate to:
+
+```text
+Forest: csc-lab.test
+  → Domains
+    → csc-lab.test
+      → CSC-LAB
+        → Arc-Pilot
+```
+
+Right-click **Arc-Pilot**.
+
+Select:
+
+```text
+Link an Existing GPO
+```
+
+Select:
+
+```text
+[MSFT] Azure Arc Servers Onboarding<timestamp>
+```
+
+Click **OK**.
+
+The resulting configuration should look like:
+
+```text
+csc-lab.test
+│
+└── CSC-LAB
+    │
+    ├── Arc-Pilot
+    │   ├── CSC-ArcLab WSUS clients
+    │   └── [MSFT] Azure Arc Servers Onboarding...
+    │
+    ├── Arc-Wave1
+    │   └── CSC-ArcLab WSUS clients
+    │
+    └── Arc-Excluded
+        └── CSC-ArcLab WSUS clients
+```
+
+Verify the onboarding GPO link settings:
+
+| Setting | Value |
+|---|---|
+| Link Enabled | Yes |
+| Enforced | No |
+| Target OU | Arc-Pilot |
+| Security Filtering | LAB-W16-02 |
+| GPO Status | All settings enabled |
+
+**Do not link the onboarding GPO to the domain root.**
+
+---
+
+# Phase 12 — Apply Group Policy on LAB-W16-02
+
+**Execution location: LAB-W16-02**
+
+## Step 12.1 — Refresh computer policy
+
+Open Windows PowerShell as Administrator.
+
+```powershell
+gpupdate /target:computer /force
+```
+
+Expected:
+
+```text
+Updating policy...
+
+Computer Policy update has completed successfully.
+```
+
+## Step 12.2 — Verify applied GPOs
+
+```powershell
+gpresult /scope computer /r
+```
+
+Look for:
+
+```text
+Applied Group Policy Objects
+-----------------------------
+CSC-ArcLab WSUS clients
+[MSFT] Azure Arc Servers Onboarding...
+```
+
+### Alternative verification method
+
+During the previous lab deployment, PowerShell Direct sometimes returned:
+
+```text
+INFO: The user does not have RSoP data.
+```
+
+If that happens, use the following computer-side RSoP query instead:
+
+```powershell
+Get-CimInstance `
+    -Namespace "root\RSOP\Computer" `
+    -ClassName RSOP_GPO |
+    Where-Object {
+        $_.Enabled -and
+        $_.FilterAllowed -and
+        -not $_.AccessDenied
+    } |
+    Select-Object Name
+```
+
+Both policies should appear.
+
+## Step 12.3 — Generate an HTML report
+
+For experiment evidence:
+
+```powershell
+New-Item -ItemType Directory `
+    -Path C:\Temp `
+    -Force
+```
+
+```powershell
+gpresult /scope computer /h C:\Temp\Arc-GPO-Result.html /f
+```
+
+Open the resulting HTML file and review the computer policy configuration.
+
+---
+
+# Phase 13 — Verify automatic Azure Arc Agent installation
+
+**Execution location: LAB-W16-02**
+
+## Step 13.1 — Inspect Task Scheduler
+
+Press `Windows + R`.
+
+Enter:
+
+```text
+taskschd.msc
+```
+
+Open:
+
+```text
+Task Scheduler Library
+```
+
+Look for:
+
+```text
+Arc Agent Installation
+```
+
+You can also check using PowerShell:
+
+```powershell
+Get-ScheduledTask |
+    Where-Object {
+        $_.TaskName -like "*Arc*"
+    } |
+    Select-Object TaskName,TaskPath,State
+```
+
+Depending on the generated task type and execution stage, the onboarding task may be temporary.
+
+## Step 13.2 — Allow automatic onboarding to complete
+
+Allow approximately **10–20 minutes** for Group Policy processing and agent deployment, potentially longer on an unpatched Windows Server 2016 machine.
+
+Do not manually execute `azcmagent connect` on LAB-W16-02. Doing so would invalidate the GPO-based onboarding experiment.
+
+## Step 13.3 — Verify agent installation
+
+```powershell
+Test-Path "$env:ProgramFiles\AzureConnectedMachineAgent\azcmagent.exe"
+```
+
+Expected after installation:
+
+```text
+True
+```
+
+## Step 13.4 — Verify agent services
+
+```powershell
+Get-Service himds,GCArcService,ExtensionService |
+    Select-Object Name,Status,StartType
+```
+
+Review the following services:
+
+| Service | Purpose |
+|---|---|
+| himds | Azure Hybrid Instance Metadata Service |
+| GCArcService | Guest Configuration |
+| ExtensionService | Azure Arc extension management |
+
+Confirm `himds` is running and investigate any agent service errors.
+
+## Step 13.5 — Verify agent version
+
+```powershell
+$Agent = "$env:ProgramFiles\AzureConnectedMachineAgent\azcmagent.exe"
+
+& $Agent version
+```
+
+Example:
+
+```text
+azcmagent version 1.71.03627.3635
+```
+
+The version may differ if Microsoft has released a newer agent.
+
+For Windows Server 2016 ESU readiness, the minimum required agent version is **1.62**.
+
+---
+
+# Phase 14 — Verify Azure Arc registration
+
+## Step 14.1 — Check registration from LAB-W16-02
+
+Run:
+
+```powershell
+$Agent = "$env:ProgramFiles\AzureConnectedMachineAgent\azcmagent.exe"
+
+& $Agent show
+```
+
+Expected information:
+
+| Property | Expected value |
+|---|---|
+| Resource Name | LAB-W16-02 |
+| Resource Group | rg-infra-winmig-apac-v-chengzhiz-poc |
+| Location | southeastasia |
+| Subscription ID | 95642268-5116-484d-9b88-7dfce8c20ce4 |
+| Tenant ID | 0e478cd4-3e52-496d-ac3a-419ca58ba7ac |
+| Agent Status | Connected |
+
+You can also retrieve structured output:
+
+```powershell
+& $Agent show --json |
+    ConvertFrom-Json |
+    Select-Object resourceName,
+                  resourceGroup,
+                  subscriptionId,
+                  tenantId,
+                  location,
+                  status,
+                  lastHeartbeat
+```
+
+## Step 14.2 — Verify from Azure Portal
+
+Navigate to the same page shown in your screenshot:
+
+```text
+Azure Portal
+  → Compute infrastructure
+    → Arc Machines
+```
+
+Search for:
+
+```text
+LAB-W16
+```
+
+Click **Refresh**.
+
+### Expected final result
+
+| Name | Arc agent status | Onboarding method |
+|---|---|---|
+| LAB-W16-01 | 🟢 Connected | Manual |
+| LAB-W16-02 | 🟢 Connected | GPO |
+
+The onboarding-method column above describes your experiment; it may not appear as a portal column.
+
+Click **LAB-W16-02** and verify:
+
+- Correct subscription.
+- Correct resource group.
+- Operating system is Windows Server 2016.
+- Status is Connected.
+- Agent version is reported.
+- Recent heartbeat is visible.
+- Correct Private Link Scope association.
+
+Take a screenshot showing both connected machines.
+
+---
+
+# Phase 15 — Verify Azure Arc Private Link and WSUS preservation
+
+This phase is particularly important for the CSC customer scenario.
+
+## Step 15.1 — Verify Private Link connectivity
+
+On LAB-W16-02:
+
+```powershell
+$Agent = "$env:ProgramFiles\AzureConnectedMachineAgent\azcmagent.exe"
+
+& $Agent check `
+    --location southeastasia `
+    --enable-pls-check
+```
+
+Expected connectivity pattern:
+
+| Endpoint | Reachable | Private |
+|---|---|---|
+| agentserviceapi.guestconfiguration.azure.com | True | True |
+| gbl.his.arc.azure.com | True | True |
+| sea.his.arc.azure.com | True | True |
+| southeastasia-gas.guestconfiguration.azure.com | True | True |
+| login.microsoftonline.com | True | False |
+| management.azure.com | True | False |
+| pas.windows.net | True | False |
+
+This is the same connectivity pattern previously verified on LAB-W16-01.
+
+**Private Link does not eliminate public Microsoft Entra ID and Azure Resource Manager connectivity requirements.**
+
+## Step 15.2 — Verify WSUS registry settings after Arc onboarding
+
+```powershell
+Get-ItemProperty `
+    "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" |
+    Select-Object WUServer,WUStatusServer
+```
+
+```powershell
+Get-ItemProperty `
+    "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" |
+    Select-Object UseWUServer,AUOptions,NoAutoUpdate
+```
+
+Compare with the results captured in Phase 5.
+
+| WSUS property | Before Arc | Expected after Arc |
+|---|---|---|
+| WUServer | LAB-WSUS01:8530 | Unchanged |
+| WUStatusServer | LAB-WSUS01:8530 | Unchanged |
+| UseWUServer | 1 | 1 |
+| AUOptions | 2 | 2 |
+| NoAutoUpdate | 0 | 0 |
+
+## Step 15.3 — Verify WSUS connectivity
+
+```powershell
+Test-NetConnection LAB-WSUS01.csc-lab.test -Port 8530
+```
+
+Expected:
+
+```text
+TcpTestSucceeded : True
+```
+
+## Step 15.4 — Verify from WSUS server
+
+Sign in to LAB-WSUS01.
+
+Open:
+
+```text
+Server Manager
+  → Tools
+    → Windows Server Update Services
+```
+
+Navigate to:
+
+```text
+Update Services
+  → LAB-WSUS01
+    → Computers
+      → All Computers
+```
+
+Verify both clients are present:
+
+```text
+LAB-W16-01.csc-lab.test
+LAB-W16-02.csc-lab.test
+```
+
+Review:
+
+- Last Contact.
+- Last Status Report.
+- Installed updates.
+- Needed updates.
+- Failed updates.
+
+Alternatively:
+
+```powershell
+Get-WsusComputer |
+    Where-Object {
+        $_.FullDomainName -like "LAB-W16-*"
+    } |
+    Select-Object FullDomainName,
+                  LastReportedStatusTime,
+                  LastSyncResult
+```
+
+Both clients should continue reporting successfully.
+
+Do not approve or install a test update until you have reviewed and authorized the specific KB.
+
+---
+
+# Phase 16 — Verify ESU eligibility
+
+Navigate to:
+
+```text
+Azure Portal
+  → Azure Arc
+    → Extended Security Updates
+```
+
+Review the Windows Server 2016 ESU offering and machine eligibility.
+
+The exact portal menu labels may vary.
+
+## Expected lab outcome
+
+| Property | LAB-W16-01 | LAB-W16-02 |
+|---|---|---|
+| Azure Arc connected | Yes | Expected Yes |
+| Agent installed | Yes | Expected Yes |
+| Agent version ≥ 1.62 | Yes | Expected Yes |
+| WSUS managed | Yes | Expected Yes |
+| ESU license assigned | No | Expected No |
+| ESU eligibility | Ineligible | Likely Ineligible |
+
+Both nested servers use Windows Server 2016 Datacenter Evaluation media.
+
+The existing LAB-W16-01 machine already returned:
+
+```text
+Eligibility : Ineligible
+Assignment  : NotAssigned
+```
+
+LAB-W16-02's actual eligibility must be verified separately after registration.
+
+### Important licensing distinction
+
+```text
+Azure Arc Agent installed
+           ≠
+Azure Arc registration completed
+           ≠
+ESU license assigned
+           ≠
+ESU entitlement activated
+           ≠
+ESU security update successfully installed
+```
+
+Windows Server 2016 reaches end of support on **January 12, 2027**, and Azure Arc-enabled ESU billing begins **January 13, 2027**.
+
+Do not activate a paid ESU license during this onboarding experiment.
+
+---
+
+# Phase 17 — Disable the onboarding GPO after successful registration
+
+Microsoft recommends disabling the onboarding GPO after machines have been successfully onboarded.
+
+This prevents unnecessary repeated onboarding tasks.
+
+## Step 17.1 — Disable the GPO link
+
+On LAB-DC01, open:
+
+```text
+gpmc.msc
+```
+
+Navigate to:
+
+```text
+csc-lab.test
+  → CSC-LAB
+    → Arc-Pilot
+```
+
+Right-click:
+
+```text
+[MSFT] Azure Arc Servers Onboarding<timestamp>
+```
+
+Uncheck:
+
+```text
+Link Enabled
+```
+
+Alternatively, disable all settings on the dedicated onboarding GPO if no additional rollout is planned.
+
+**Do not disable the existing `CSC-ArcLab WSUS clients` GPO.**
+
+## Step 17.2 — Refresh LAB-W16-02 policy
+
+```powershell
+gpupdate /target:computer /force
+```
+
+## Step 17.3 — Verify Arc remains connected
+
+```powershell
+$Agent = "$env:ProgramFiles\AzureConnectedMachineAgent\azcmagent.exe"
+
+& $Agent show
+```
+
+Expected:
+
+```text
+Agent Status : Connected
+```
+
+The Connected Machine Agent should remain connected after the onboarding GPO is disabled.
+
+## Step 17.4 — Retire the onboarding credential
+
+After confirming successful registration and collecting evidence:
+
+1. Open Microsoft Entra ID.
+2. Navigate to App registrations.
+3. Select `CSC-LAB-ARC-ONBOARD`.
+4. Open **Certificates & secrets**.
+5. Remove the temporary client secret created for this experiment.
+6. Remove the dedicated onboarding RBAC assignment if no further rollout is planned.
+7. Restrict or retire the deployment share after confirming no deployment tasks remain.
+
+The service principal is used for initial registration. Continued machine connectivity uses the machine's own Azure Arc identity rather than the temporary onboarding secret.
+
+---
+
+# 18. Troubleshooting guide
+
+If LAB-W16-02 does not appear in Azure Arc, troubleshoot in this order.
+
+| Symptom | Possible cause | Verification |
+|---|---|---|
+| GPO not applied | Wrong OU | Check `dsa.msc` |
+| GPO denied | Incorrect security filtering | Check GPMC Delegation |
+| Scheduled task not created | Policy processing problem | Check Group Policy Operational logs |
+| Network share inaccessible | SMB or NTFS permissions | Check TCP 445 and computer-account permissions |
+| Agent not installed | MSI missing or installation failure | Check deployment share and Windows Installer events |
+| Authentication failed | Incorrect client ID, expired secret or tenant | Verify Entra application |
+| Authorization failed | Missing Azure RBAC permissions | Check resource group IAM |
+| Private Link failed | Incorrect DNS or scope ID | Run agent private-link check |
+| Arc connected but ESU unavailable | Licensing eligibility | Review Azure ESU status |
+| WSUS no longer reporting | Update policy or connectivity issue | Check WSUS registry and TCP 8530 |
+
+## 18.1 — Group Policy logs
+
+On LAB-W16-02, open Event Viewer:
+
+```text
+Applications and Services Logs
+  → Microsoft
+    → Windows
+      → GroupPolicy
+        → Operational
+```
+
+## 18.2 — Task Scheduler logs
+
+```text
+Applications and Services Logs
+  → Microsoft
+    → Windows
+      → TaskScheduler
+        → Operational
+```
+
+## 18.3 — Azure Arc Agent logs
+
+Review:
+
+```text
+C:\ProgramData\AzureConnectedMachineAgent\Log\
+```
+
+Useful log files include:
+
+```text
+azcmagent.log
+himds.log
+```
+
+For example:
+
+```powershell
+Get-Content `
+    "C:\ProgramData\AzureConnectedMachineAgent\Log\azcmagent.log" `
+    -Tail 100
+```
+
+## 18.4 — Microsoft GPO deployment logs
+
+On LAB-DC01, inspect:
+
+```text
+C:\ArcOnboarding\AzureArcLogging
+```
+
+Check for machine-specific onboarding reports.
+
+Avoid sharing unredacted logs that contain sensitive authentication or configuration information.
+
+---
+
+# 19. Final experiment acceptance checklist
+
+Use the following table when documenting the CSC experiment.
+
+| ID | Test case | Expected result |
+|---|---|---|
+| GPO-01 | LAB-W16-02 domain membership | csc-lab.test |
+| GPO-02 | Computer security filtering | Only LAB-W16-02 targeted |
+| GPO-03 | GPO applied | Successful |
+| GPO-04 | Scheduled task deployed | Successful |
+| GPO-05 | Agent automatically installed | Successful |
+| GPO-06 | Noninteractive Azure authentication | Successful |
+| GPO-07 | Azure Arc registration | Connected |
+| GPO-08 | Agent version | ≥ 1.62 |
+| GPO-09 | Private Link DNS | Correct private IP addresses |
+| GPO-10 | Private Link HTTPS | Successful |
+| GPO-11 | Public Entra authentication | Successful |
+| GPO-12 | LAB-W16-01 unaffected | Remains connected |
+| GPO-13 | WSUS policy preserved | Unchanged |
+| GPO-14 | WSUS client reporting | Successful |
+| GPO-15 | ESU eligibility inspected | Actual status recorded |
+| GPO-16 | Paid ESU activation | Not performed |
+| GPO-17 | Disable onboarding GPO | Arc remains connected |
+| GPO-18 | Retire onboarding credential | Arc remains connected |
+
+For each test, capture the timestamp, server name, command output, screenshot and pass/fail result.
+
+---
+
+# 20. Microsoft official references
+
+1. [Connect machines at scale using Group Policy](https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-group-policy-powershell)
+2. [Microsoft Azure Arc GPO deployment package](https://github.com/Azure/ArcEnabledServersGroupPolicy)
+3. [Onboard Azure Arc servers using a service principal](https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-service-principal)
+4. [Azure Connected Machine Agent prerequisites](https://learn.microsoft.com/en-us/azure/azure-arc/servers/prerequisites)
+5. [Azure Arc network requirements](https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-requirements)
+6. [Azure Arc Private Link architecture](https://learn.microsoft.com/en-us/azure/azure-arc/servers/private-link-security)
+7. [Prepare Windows Server Extended Security Updates through Azure Arc](https://learn.microsoft.com/en-us/azure/azure-arc/servers/prepare-extended-security-updates)
+
+**Note regarding your existing lab scripts:** The [GPO onboarding implementation]() automates much of this procedure. Since you want to perform the experiment manually, do not execute its `Gpo` step in addition to the manual procedure, as that could create conflicting deployment resources.
+
+The recommended final demonstration for CSC is **two Windows Server 2016 machines connected to Azure Arc through the same Private Link Scope, one onboarded manually and the other automatically through GPO, while both continue receiving update management from WSUS.**
