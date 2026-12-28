@@ -6,11 +6,15 @@ param(
     [string]$Step,
     [switch]$StartHost,
     [switch]$IncludeWave,
+    [switch]$ExcludedOnly,
     [switch]$PilotOnly,
     [ValidatePattern('^KB[0-9]{6,8}$')][string]$ApprovedKB,
     [string]$AzureCli = 'az'
 )
 $ErrorActionPreference = 'Stop'
+if ($ExcludedOnly -and ($IncludeWave -or $Step -notin 'Preflight','Guests','Domain','Baseline','Scan')) {
+    throw 'Use -ExcludedOnly without -IncludeWave for Preflight, Guests, Domain, Baseline or Scan only.'
+}
 Import-Module "$PSScriptRoot\ArcLab.psm1" -Force
 $config = Import-PowerShellDataFile "$PSScriptRoot\ArcLab.psd1"
 $target = @('--resource-group',$config.ResourceGroup,'--name',$config.HostName)
@@ -102,7 +106,7 @@ try {
     try {
         [IO.File]::WriteAllBytes($zipFile,[Convert]::FromBase64String('__PAYLOAD__'))
         [IO.Compression.ZipFile]::ExtractToDirectory($zipFile,$folder)
-        $options = @{ Step = '__STEP__'; IncludeWave = $__WAVE__; PilotOnly = $__PILOT__ }
+        $options = @{ Step = '__STEP__'; IncludeWave = $__WAVE__; ExcludedOnly = $__EXCLUDED__; PilotOnly = $__PILOT__ }
         if ('__KB__') { $options.ApprovedKB = '__KB__' }
         & "$folder\Invoke-ArcLab.ps1" @options
     }
@@ -117,7 +121,7 @@ try {
 }
 catch { Write-Output "$($_.Exception.Message) $($_.ScriptStackTrace)"; 'CSC-ARC-RESULT FAILED'; exit 1 }
 '@
-$bootstrap = $bootstrap.Replace('__STEP__',$Step).Replace('__WAVE__',$IncludeWave.ToString()).Replace('__PILOT__',$PilotOnly.ToString()).Replace('__KB__',$ApprovedKB).Replace('__PAYLOAD__',$payload)
+$bootstrap = $bootstrap.Replace('__STEP__',$Step).Replace('__WAVE__',$IncludeWave.ToString()).Replace('__EXCLUDED__',$ExcludedOnly.ToString()).Replace('__PILOT__',$PilotOnly.ToString()).Replace('__KB__',$ApprovedKB).Replace('__PAYLOAD__',$payload)
 $temp = [IO.Path]::GetTempFileName()
 try {
     [IO.File]::WriteAllText($temp,$bootstrap)

@@ -2,8 +2,9 @@
 $ErrorActionPreference = 'Stop'
 
 function Get-ArcLabPlan {
-    param([hashtable]$Config, [object[]]$Nats, [switch]$IncludeWave)
+    param([hashtable]$Config, [object[]]$Nats, [switch]$IncludeWave, [switch]$ExcludedOnly)
 
+    if ($ExcludedOnly -and (-not $Nats.Count -or $IncludeWave)) { throw 'Use -ExcludedOnly by itself on an existing lab network.' }
     if ($Nats.Count -gt 1) { throw 'Multiple WinNAT prefixes found; inspect the host. No NATs will be changed.' }
     $shared = $false
     if ($Nats.Count) {
@@ -20,17 +21,22 @@ function Get-ArcLabPlan {
     $prefix = if ($shared) { '192.168.0' } else { '10.77.0' }
     $switchName = if ($shared) { 'InternalNAT' } else { 'LAB-NAT' }
     $guests = foreach ($definition in $Config.Guests) {
-        if ($definition.Role -eq 'Wave' -and -not $IncludeWave) { continue }
+        if ($definition.Role -eq 'Wave' -and -not ($IncludeWave -or $ExcludedOnly)) { continue }
         $vm = $definition.Clone()
         $suffix = if ($shared) { $vm.SharedOctet } else { $vm.Octet }
         $vm.IP = "$prefix.$suffix"
         $vm
     }
     if (@($guests.IP | Sort-Object -Unique).Count -ne $guests.Count) { throw 'Duplicate lab address.' }
-    @{
+    $plan = @{
         Switch = $switchName; Prefix = "$prefix.0/24"; Gateway = "$prefix.1"; CreateNat = -not $Nats.Count
         Guests = $guests; DNS = $guests[0].IP; WsusIP = $guests[1].IP
     }
+    if ($ExcludedOnly) {
+        $plan.Guests = @($guests | Where-Object Role -eq Wave)
+        if ($plan.Guests.Count -ne 1 -or $plan.Guests[0].Name -ne 'LAB-W16-03') { throw 'Expected only LAB-W16-03 as the excluded guest.' }
+    }
+    $plan
 }
 
 function Assert-ArcLabVM {

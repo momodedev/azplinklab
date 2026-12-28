@@ -23,7 +23,7 @@ and `CSC-LAB-NAT` (`10.77.0.1/24`). Unknown or multiple NATs stop deployment.
 | LAB-WSUS01 | WSUS + WID / 2022 | 4 / 8 | 192.168.0.172 | 10.77.0.20 |
 | LAB-W16-01 | manual pilot / 2016 | 2 / 4 | 192.168.0.181 | 10.77.0.31 |
 | LAB-W16-02 | GPO pilot / 2016 | 2 / 4 | 192.168.0.182 | 10.77.0.32 |
-| LAB-W16-03 | optional exclusion/wave / 2016 | 2 / 4 | 192.168.0.183 | 10.77.0.33 |
+| LAB-W16-03 | excluded from Arc / 2016 | 2 / 4 | 192.168.0.183 | 10.77.0.33 |
 
 Each Gen2 VM has a dynamic 80 GiB system VHDX. WSUS also gets a dynamic
 120 GiB data VHDX (`D:\WSUS` inside the guest). Monitor physical free space
@@ -86,6 +86,28 @@ content delivery. `Baseline` must precede Arc: the first policy snapshot
 is preserved for comparison. `Scan` runs a managed-server search on both
 clients; use `Sync` again to see WSUS client reports.
 
+## Add LAB-W16-03 without Azure Arc
+
+On an existing lab with the DC and WSUS running, use `-ExcludedOnly` to
+target just LAB-W16-03 without reconfiguring the other guests or forest.
+Run each command separately from the workstation and stop on failure.
+
+```powershell
+.\Invoke-ArcLabRemote.ps1 -Step Preflight -ExcludedOnly
+.\Invoke-ArcLabRemote.ps1 -Step Guests -ExcludedOnly
+.\Invoke-ArcLabRemote.ps1 -Step Domain -ExcludedOnly
+.\Invoke-ArcLabRemote.ps1 -Step Baseline -ExcludedOnly
+.\Invoke-ArcLabRemote.ps1 -Step Scan -ExcludedOnly
+.\Invoke-ArcLabRemote.ps1 -Step Sync
+```
+
+`Domain` checks the existing `Arc-Excluded` OU and its policies before
+joining. Only the default domain and lab WSUS policies are expected.
+`Baseline` refreshes computer policy and checks for the Arc agent, service,
+onboarding policy and scheduled task. `Scan` detects updates without installing
+them. Check `Sync` for a recent successful report from `lab-w16-03.csc-lab.test`.
+Do not use `Wave` to provision the VM: that step starts Arc rollout.
+
 ## Guest access on m2
 
 In **elevated Windows PowerShell on m2**, not on the workstation, select one
@@ -107,11 +129,12 @@ the guest; that would leave the deployment credentials out of sync.
 ```powershell
 .\Invoke-ArcLab.ps1 -Step ChangePassword -GuestName LAB-W16-01
 .\Invoke-ArcLab.ps1 -Step ChangePassword -GuestName LAB-W16-02
+.\Invoke-ArcLab.ps1 -Step ChangePassword -GuestName LAB-W16-03
 .\Invoke-ArcLab.ps1 -Step ChangePassword -GuestName LAB-WSUS01
 .\Invoke-ArcLab.ps1 -Step ChangePassword -GuestName LAB-DC01
 ```
 
-Use `.\Administrator` on the three members, and `CSCLAB\Administrator` on
+Use `.\Administrator` on member servers, and `CSCLAB\Administrator` on
 LAB-DC01. The last command changes the lab **domain** Administrator, not the
 DSRM password. Respect the domain minimum password age. If a password update
 is interrupted, stop and verify the account before retrying; encrypted
@@ -137,6 +160,18 @@ for the operator to reconcile. Never send credentials or sign-in codes in chat.
   (N05). This is not an ESU activation.
 - LAB-W16-02 was **not** Arc-registered. Its GPO onboarding requires the
   dedicated lab identity. The optional wave and N04 were not run.
+
+## Verified addition on m2 (2026-12-25 UTC)
+
+- LAB-W16-03 booted Server 2016 Datacenter Evaluation (14393) with Secure
+  Boot and a healthy Hyper-V heartbeat. After restart, the static address,
+  DNS registration, domain trust and placement in `Arc-Excluded` passed.
+- WSUS received a successful report at 08:08 UTC. The managed scan returned
+  zero applicable updates; no updates were installed.
+- The repeat baseline at 08:13 UTC found no Arc agent, service, onboarding
+  task or applied onboarding GPO. The Azure resource group had no registration
+  for this guest. Windows evaluation activation was left to the operator;
+  the initial activation grace period was approximately 10 days at deployment.
 
 ## Experiments
 

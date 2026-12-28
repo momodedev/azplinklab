@@ -21,6 +21,20 @@ Describe 'CSC guest placement and coexistence' {
             ($ip -in $ex1.VirtualMachines.IPAddress) | Should Be $false
         }
     }
+    It 'targets only the excluded guest while retaining the existing DC and WSUS addresses' {
+        $plan = Get-ArcLabPlan $config @($existing) -ExcludedOnly
+        ($plan.Guests.Name -join ',') | Should Be 'LAB-W16-03'
+        $plan.Guests[0].IP | Should Be '192.168.0.183'
+        $plan.DNS | Should Be '192.168.0.171'
+        $plan.WsusIP | Should Be '192.168.0.172'
+        { Get-ArcLabPlan $config @() -ExcludedOnly } | Should Throw
+        { Get-ArcLabPlan $config @($existing) -IncludeWave -ExcludedOnly } | Should Throw
+    }
+    It 'rejects Arc installation and rollout in excluded-only mode before contacting Azure' {
+        foreach ($step in 'Agent','Wave') {
+            { & "$PSScriptRoot\Invoke-ArcLabRemote.ps1" -Step $step -ExcludedOnly -AzureCli 'UnusedAz' } | Should Throw 'Use -ExcludedOnly'
+        }
+    }
     It 'rejects conflicting NATs and foreign or rewired machines' {
         { Get-ArcLabPlan $config @($existing,$existing) } | Should Throw
         { Get-ArcLabPlan $config @(@{ Active = $true; InternalIPInterfaceAddressPrefix = '172.22.0.0/24' }) } | Should Throw

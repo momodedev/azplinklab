@@ -7,6 +7,7 @@ param(
     [string]$Step,
     [ValidateSet('LAB-DC01','LAB-WSUS01','LAB-W16-01','LAB-W16-02','LAB-W16-03')][string]$GuestName,
     [switch]$IncludeWave,
+    [switch]$ExcludedOnly,
     [switch]$PilotOnly,
     [ValidatePattern('^KB[0-9]{6,8}$')][string]$ApprovedKB,
     [guid]$ClientId,
@@ -23,6 +24,9 @@ $dc = 'LAB-DC01'
 $wsus = 'LAB-WSUS01'
 $pilot = 'LAB-W16-01'
 $wave = 'LAB-W16-03'
+if ($ExcludedOnly -and ($IncludeWave -or $Step -notin 'Preflight','Guests','Domain','Baseline','Scan')) {
+    throw 'Use -ExcludedOnly without -IncludeWave for Preflight, Guests, Domain, Baseline or Scan only.'
+}
 $interactive = $Step -in 'Console','ChangePassword','WsusConsole'
 if ($Step -eq 'WsusConsole') { $GuestName = $wsus }
 if ($interactive -ne [bool]$GuestName) { throw 'Use -GuestName with Console or ChangePassword only.' }
@@ -57,7 +61,7 @@ $disk = Get-Partition -DriveLetter D | Get-Disk
 if ($disk.IsBoot -or -not @($imds.storageProfile.dataDisks | Where-Object {
     $_.managedDisk.id -and [math]::Abs([double]$_.diskSizeGB - $disk.Size/1GB) -lt 2
 }).Count) { throw 'D: must be a persistent managed data disk, not Azure temporary storage.' }
-$plan = Get-ArcLabPlan $config @(Get-NetNat) -IncludeWave:$IncludeWave
+$plan = Get-ArcLabPlan $config @(Get-NetNat) -IncludeWave:$IncludeWave -ExcludedOnly:$ExcludedOnly
 $switchName = $plan.Switch
 $switch = Get-VMSwitch | Where-Object Name -eq $switchName
 $gateway = @(Get-NetIPAddress -AddressFamily IPv4 | Where-Object IPAddress -eq $plan.Gateway)
@@ -68,6 +72,15 @@ if ($plan.CreateNat -and ($switch -or $gateway.Count -or (Get-NetRoute -AddressF
     throw 'Existing switch, address or route conflicts with the new NAT. Inspect m2 before continuing.'
 }
 $all = @(Get-VM)
+if ($ExcludedOnly) {
+    if (-not (Test-Path -LiteralPath "$root\forest-created" -PathType Leaf)) { throw 'An existing lab forest is required.' }
+    foreach ($server in $dc,$wsus) {
+        $dependency = $all | Where-Object Name -eq $server
+        if ($dependency.State -ne 'Running') { throw "$server must already be running." }
+        $ip = if ($server -eq $dc) { $plan.DNS } else { $plan.WsusIP }
+        Assert-ArcLabVM $dependency @{ Name = $server; IP = $ip } $plan
+    }
+}
 $scopes = @()
 if ($Step -in 'Preflight','Guests' -and (Get-WindowsFeature DHCP).Installed) {
     $scopes = @(Get-DhcpServerv4Scope | Where-Object State -eq Active)
@@ -207,6 +220,29 @@ $lock = [IO.File]::Open("$root\operation.lock",'OpenOrCreate','ReadWrite','None'
 try {
     Initialize-ArcFolder "$root\secrets"
     New-Item -Path $evidence -ItemType Directory -Force | Out-Null
+    if ($ExcludedOnly -and $Step -in 'Domain','Baseline','Scan') {
+        $joined = Invoke-Guest $wave { (Get-CimInstance Win32_ComputerSystem -ErrorAction Stop).PartOfDomain }
+        if (-not $joined -and $Step -ne 'Domain') { throw "Join $wave to Arc-Excluded first." }
+        Invoke-Guest $dc {
+            param($domain,$name,$joined)
+            $ErrorActionPreference = 'Stop'
+            $ad = Get-ADDomain
+            if ($ad.DNSRoot -ne $domain) { throw "Unexpected forest: $($ad.DNSRoot)" }
+            $ou = "OU=Arc-Excluded,OU=CSC-LAB,$($ad.DistinguishedName)"
+            $computer = Get-ADComputer -Filter "Name -eq '$name'"
+            if (($joined -and $computer.DistinguishedName -ne "CN=$name,$ou") -or (-not $joined -and $computer)) {
+                throw "Unexpected AD account or OU for $name. Inspect before continuing."
+            }
+            $links = (Get-GPInheritance -Target $ou).InheritedGpoLinks
+            if ($links.DisplayName -notcontains 'CSC-ArcLab WSUS clients') { throw 'Missing WSUS policy in Arc-Excluded.' }
+            foreach ($link in $links) {
+                if ($link.DisplayName -notin 'Default Domain Policy','CSC-ArcLab WSUS clients' -or
+                    (Get-GPOReport -Guid $link.GpoId -ReportType Xml) -match 'AzureConnectedMachineAgent|azcmagent|Arc Agent Installation|EnableAzureArc|ArcOnboarding|Azure Arc Servers Onboarding') {
+                    throw "Review unexpected policy in Arc-Excluded before proceeding: $($link.DisplayName)"
+                }
+            }
+        } -Arguments @($config.Domain,$wave,$joined)
+    }
     switch ($Step) {
         'ChangePassword' {
             $isDC = $GuestName -eq $dc

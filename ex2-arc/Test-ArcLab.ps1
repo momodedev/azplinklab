@@ -5,7 +5,7 @@ if ($Step -in 'Baseline','Verify') {
         $name = $guest.Name
         Invoke-ArcCheck $evidence $name $Step {
             $state = Invoke-Guest $name {
-                param($guest,$domain,$dcIP,$wsusIP)
+                param($guest,$domain,$dcIP,$wsusIP,$excluded)
                 $ErrorActionPreference = 'Stop'
                 $sys = Get-CimInstance Win32_ComputerSystem
                 if ($env:COMPUTERNAME -ne $guest.Name -or $sys.Domain -ne $domain -or -not $sys.PartOfDomain) { throw 'Domain or guest identity mismatch.' }
@@ -38,9 +38,18 @@ if ($Step -in 'Baseline','Verify') {
                     $result.WsusPort = Test-NetConnection "LAB-WSUS01.$domain" -Port 8530 -InformationLevel Quiet -WarningAction SilentlyContinue
                     if (-not $result.WsusPort) { throw 'WSUS 8530 unreachable.' }
                     $result.AgentPresent = Test-Path "$env:ProgramFiles\AzureConnectedMachineAgent\azcmagent.exe"
+                    if ($excluded) {
+                        $result.ArcService = [bool](Get-Service | Where-Object Name -eq himds)
+                        $result.ArcTask = [bool](Get-ScheduledTask | Where-Object {
+                            $_.TaskName -match 'Arc Agent Installation|Azure Arc' -or
+                            "$($_.Actions.Execute) $($_.Actions.Arguments)" -match 'azcmagent|AzureConnectedMachineAgent|ArcOnboarding|EnableAzureArc'
+                        })
+                        if ($result.AgentPresent -or $result.ArcService -or $result.ArcTask -or
+                            ($result.Gpo -match 'Azure Arc|ArcOnboarding')) { throw 'Unexpected Arc agent, task or onboarding policy on excluded guest.' }
+                    }
                 }
                 $result
-            } -Arguments @($guest,$config.Domain,$plan.DNS,$plan.WsusIP)
+            } -Arguments @($guest,$config.Domain,$plan.DNS,$plan.WsusIP,[bool]$ExcludedOnly)
             if ($guest.OS -eq 'WS2016') {
                 $snapshot = "$root\before-$name.json"
                 if ($Step -eq 'Baseline') {
