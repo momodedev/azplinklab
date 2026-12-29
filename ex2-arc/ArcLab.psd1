@@ -18,6 +18,10 @@
         'agentserviceapi.guestconfiguration.azure.com' = '172.16.0.7'
         'southeastasia-gas.guestconfiguration.azure.com' = '172.16.0.8'
     }
+    # Microsoft's public KMS client setup key (GVLK) for Server 2016 Datacenter, not a secret:
+    # https://learn.microsoft.com/windows-server/get-started/kms-client-activation-keys
+    # Edition converts evaluation guests; activation still requires a KMS host.
+    EditionKey = 'CB7KF-BWN84-R7R2Y-793K2-8XDDG'
     Media = @{
         WS2022 = @{
             Name = 'SERVER_EVAL_x64FRE_en-us.iso'
@@ -30,6 +34,9 @@
             LinkId = '2195174'
             Sha256 = '1ce702a578a3cb1ac3d14873980838590f06d5b7101c5daaccbac9d73f1fb50f'
             Build = 14393
+            # KB3213986 stages the 14393.594 Datacenter edition override without its en-US license text, so
+            # DISM /Set-Edition fails with 1168 (ThreadSkuInstallEula 0x80070490) opening this WinSxS folder.
+            EulaPayload = 'amd64_microsoft-windows-l..atacenter.resources_31bf3856ad364e35_10.0.14393.594_en-us_858e3a074a7128e2'
         }
     }
     # Avoid ex1's .11, .12, .20 and .30 and m2's DHCP pool (.50 through .100).

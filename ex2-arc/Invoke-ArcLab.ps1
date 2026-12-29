@@ -3,7 +3,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('Preflight','Media','Guests','Domain','Wsus','Sync','Scan','Baseline','Agent','Pilot','Gpo','Verify','Negative','Private','PrivateFailure','Exclude','Wave','DisableGpo','Install','Stage','Report','WsusConsole','Console','ChangePassword')]
+    [ValidateSet('Preflight','Media','Guests','Domain','Wsus','Sync','Scan','Baseline','Agent','Pilot','Gpo','Verify','Negative','Private','PrivateFailure','Exclude','Wave','DisableGpo','Install','Edition','Activate','Stage','Report','WsusConsole','Console','ChangePassword')]
     [string]$Step,
     [ValidateSet('LAB-DC01','LAB-WSUS01','LAB-W16-01','LAB-W16-02','LAB-W16-03')][string]$GuestName,
     [switch]$IncludeWave,
@@ -27,11 +27,13 @@ $wave = 'LAB-W16-03'
 if ($ExcludedOnly -and ($IncludeWave -or $Step -notin 'Preflight','Guests','Domain','Baseline','Scan')) {
     throw 'Use -ExcludedOnly without -IncludeWave for Preflight, Guests, Domain, Baseline or Scan only.'
 }
-$interactive = $Step -in 'Console','ChangePassword','WsusConsole'
+$interactive = $Step -in 'Console','ChangePassword','WsusConsole','Activate'
 if ($Step -eq 'WsusConsole') { $GuestName = $wsus }
-if ($interactive -ne [bool]$GuestName) { throw 'Use -GuestName with Console or ChangePassword only.' }
+$targeted = $interactive -or $Step -eq 'Edition'
+if ($targeted -ne [bool]$GuestName) { throw 'Use -GuestName with Console, ChangePassword, Edition or Activate only.' }
+if ($Step -in 'Edition','Activate' -and $GuestName -notin $pilot,$wave) { throw "$Step is limited to LAB-W16-01 and LAB-W16-03." }
 if ($interactive -and ([Security.Principal.WindowsIdentity]::GetCurrent().IsSystem -or -not [Environment]::UserInteractive)) {
-    throw 'Guest console and password changes require an interactive administrator on m2.'
+    throw "$Step requires an interactive administrator on m2."
 }
 if ($GuestName -eq $wave) { $IncludeWave = $true }
 if (($Step -eq 'Install') -ne [bool]$ApprovedKB) { throw 'Specify one -ApprovedKB KBnnnnnnn only with Install.' }
@@ -88,7 +90,7 @@ if ($Step -in 'Preflight','Guests' -and (Get-WindowsFeature DHCP).Installed) {
 $ram = 0
 $new = 0
 foreach ($guest in $plan.Guests) {
-    if ($interactive -and $guest.Name -ne $GuestName) { continue }
+    if ($targeted -and $guest.Name -ne $GuestName) { continue }
     $vm = $all | Where-Object Name -eq $guest.Name
     if ($vm) { Assert-ArcLabVM $vm $guest $plan }
     elseif ($Step -notin 'Preflight','Media','Guests') { throw "Missing guest $($guest.Name); run Guests first." }
@@ -244,6 +246,22 @@ try {
         } -Arguments @($config.Domain,$wave,$joined)
     }
     switch ($Step) {
+        'Activate' {
+            $activation = ${function:Invoke-ArcWindowsActivation}
+            $before = Invoke-Guest $GuestName $activation -Arguments @($GuestName)
+            if ($before.LicenseStatus -eq 1) {
+                Write-Host "$GuestName Windows is already activated ($($before.Channel)). No change."
+                return
+            }
+            $key = Read-Host "Assigned Windows Server 2016 Datacenter retail key for $GuestName (blank cancels)" -AsSecureString
+            try {
+                if (-not $key.Length) { throw 'Activation cancelled. No key installed.' }
+                $after = Invoke-Guest $GuestName $activation -Arguments @($GuestName,$key)
+            }
+            finally { $key.Dispose() }
+            if ($after.LicenseStatus -ne 1) { throw "Windows activation not confirmed on $GuestName." }
+            Write-Host "$GuestName Windows activation verified: $($after.Channel), LicenseStatus=1 (Licensed)."
+        }
         'ChangePassword' {
             $isDC = $GuestName -eq $dc
             $account = Get-GuestCredential $GuestName -Domain:$isDC
@@ -320,6 +338,7 @@ try {
         'Domain' { . "$PSScriptRoot\Set-ArcDomain.ps1" }
         { $_ -in 'Wsus','Sync','Scan','Install' } { . "$PSScriptRoot\Set-ArcWsus.ps1" }
         { $_ -in 'Agent','Pilot','Gpo','Exclude','Wave','DisableGpo' } { . "$PSScriptRoot\Connect-ArcPilot.ps1" }
+        'Edition' { . "$PSScriptRoot\Set-ArcEdition.ps1" }
         default { . "$PSScriptRoot\Test-ArcLab.ps1" }
     }
 }

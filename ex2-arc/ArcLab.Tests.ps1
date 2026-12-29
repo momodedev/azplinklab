@@ -94,3 +94,97 @@ Describe 'Arc and patching evidence' {
         ($records | Where-Object Result -eq FAIL).Detail | Should Match 'test failure'
     }
 }
+Describe 'Datacenter conversion and activation' {
+    It 'converts only Server 2016 Datacenter evaluation members and is idempotent' {
+        $s = @{ Edition = 'ServerDatacenterEval'; Build = '14393'; DomainRole = 3; Targets = @('ServerDatacenter') }
+        Get-ArcEditionAction $s | Should Be 'Convert'
+        $s.Edition = 'ServerDatacenter'
+        Get-ArcEditionAction $s | Should Be 'None'
+        $s.Edition = 'ServerStandardEval'
+        { Get-ArcEditionAction $s } | Should Throw 'Unsupported edition'
+    }
+    Context 'Private Windows activation on m2' {
+        # Run the same self-contained script text as PowerShell Direct, with no live licensing provider.
+        $activate = [scriptblock]::Create(${function:Invoke-ArcWindowsActivation}.ToString())
+        $dummy = ConvertTo-SecureString (('00000-' * 4) + '00000') -AsPlainText -Force
+        function Get-CimInstance {
+            param($ClassName,$Filter)
+            switch ($ClassName) {
+                'Win32_OperatingSystem' { @{ CSName = 'LAB-W16-01'; BuildNumber = '14393'; OperatingSystemSKU = $sku } }
+                'SoftwareLicensingProduct' { $testProduct }
+                'SoftwareLicensingService' { @{ Name = 'Test service' } }
+                default { throw "Unexpected CIM class $ClassName" }
+            }
+        }
+        function Invoke-CimMethod {
+            param($InputObject,$MethodName,$Arguments)
+            [void]$methods.Add($MethodName)
+            if ($MethodName -eq 'InstallProductKey') {
+                $testProduct.PartialProductKey = $Arguments.ProductKey.Split('-')[-1]
+                $testProduct.ProductKeyChannel = 'Retail'
+            }
+            if ($MethodName -eq 'Activate' -and $licensed) { $testProduct.LicenseStatus = 1 }
+            @{ ReturnValue = 0 }
+        }
+        BeforeEach {
+            $sku = 8
+            $licensed = $false
+            $testProduct = @{ LicenseStatus = 5; ProductKeyChannel = 'Volume:GVLK' }
+            $methods = New-Object System.Collections.ArrayList
+            Mock Test-Path { $false } -ParameterFilter { $Path -like '*\RebootPending' }
+        }
+        It 'does not install a key during preflight or replace a license activated before the second check' {
+            (& $activate LAB-W16-01).LicenseStatus | Should Be 5
+            $testProduct.LicenseStatus = 1
+            (& $activate LAB-W16-01 $dummy).LicenseStatus | Should Be 1
+            $methods.Count | Should Be 0
+        }
+        It 'rejects an unexpected guest, an evaluation SKU or an invalid entry before installation' {
+            { & $activate LAB-W16-03 $dummy } | Should Throw 'Expected LAB-W16-03'
+            $sku = 80
+            { & $activate LAB-W16-01 $dummy } | Should Throw 'non-evaluation'
+            $sku = 8
+            { & $activate LAB-W16-01 (ConvertTo-SecureString 'invalid' -AsPlainText -Force) } | Should Throw 'five groups'
+            $methods.Count | Should Be 0
+        }
+        It 'does not treat a successful method return as proof of activation' {
+            { & $activate LAB-W16-01 $dummy } | Should Throw 'Retail activation not confirmed'
+            @($methods | Where-Object { $_ -eq 'Activate' }).Count | Should Be 1
+        }
+        It 'returns verified retail status without returning key material' {
+            $licensed = $true
+            $state = & $activate LAB-W16-01 $dummy
+            $state.LicenseStatus | Should Be 1
+            $state.Channel | Should Be 'Retail'
+            ($state | ConvertTo-Json) | Should Not Match '00000'
+        }
+    }
+    It 'refuses domain controllers, other builds and a missing DISM target' {
+        $s = @{ Edition = 'ServerDatacenterEval'; Build = '14393'; DomainRole = 5; Targets = @('ServerDatacenter') }
+        { Get-ArcEditionAction $s } | Should Throw 'domain controller'
+        $s.DomainRole = 3
+        $s.Build = '17763'
+        { Get-ArcEditionAction $s } | Should Throw 'build 14393'
+        $s.Build = '14393'
+        $s.Targets = @()
+        { Get-ArcEditionAction $s } | Should Throw 'target edition'
+    }
+    It 'stops before DISM on the incomplete refresh image or pending servicing, but verifies converted guests' {
+        $s = @{ Edition = 'ServerDatacenterEval'; Build = '14393'; UBR = 693; DomainRole = 3; Targets = @('ServerDatacenter')
+            EditionLicensePresent = $false; RebootPending = $false }
+        { Get-ArcEditionAction $s } | Should Throw 'Datacenter license text'
+        $s.EditionLicensePresent = $true
+        Get-ArcEditionAction $s | Should Be 'Convert'
+        $s.RebootPending = $true
+        { Get-ArcEditionAction $s } | Should Throw 'Servicing is pending'
+        $s.RebootPending = $false
+        $s.EditionLicensePresent = $false
+        $s.Edition = 'ServerDatacenter'
+        Get-ArcEditionAction $s | Should Be 'None'
+    }
+    It 'requires a named guest for Edition before contacting Azure' {
+        { & "$PSScriptRoot\Invoke-ArcLabRemote.ps1" -Step Edition -AzureCli 'UnusedAz' } | Should Throw 'Use -GuestName'
+        { & "$PSScriptRoot\Invoke-ArcLabRemote.ps1" -Step Edition -GuestName LAB-W16-02 -AzureCli 'UnusedAz' } | Should Throw 'LAB-W16-02'
+        { & "$PSScriptRoot\Invoke-ArcLabRemote.ps1" -Step Report -GuestName LAB-W16-01 -AzureCli 'UnusedAz' } | Should Throw 'Use -GuestName'
+    }
+}

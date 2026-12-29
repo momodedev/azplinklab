@@ -85,6 +85,80 @@ function Get-EsuObservation {
     }
 }
 
+function Get-ArcEditionAction {
+    param($State)
+    if ($State.DomainRole -ge 4) { throw 'Evaluation conversion is not supported on a domain controller.' }
+    if ($State.DomainRole -ne 3) { throw 'Expected a domain member server.' }
+    if ("$($State.Build)" -ne '14393') { throw "Expected Server 2016 build 14393; found '$($State.Build)'." }
+    if ($State.RebootPending) { throw 'Servicing is pending. Inspect the guest and any previous DISM failure before restarting.' }
+    switch ($State.Edition) {
+        'ServerDatacenter' { 'None' }
+        'ServerDatacenterEval' {
+            if (@($State.Targets) -notcontains 'ServerDatacenter') { throw 'DISM does not offer ServerDatacenter as a target edition.' }
+            if ($State.UBR -eq 693 -and -not $State.EditionLicensePresent) {
+                throw 'Build 14393.693 is missing the Datacenter license text required by DISM. Service the image or use licensed installation media.'
+            }
+            'Convert'
+        }
+        default { throw "Unsupported edition '$($State.Edition)'; expected ServerDatacenterEval." }
+    }
+}
+
+# Sent to the guest through PowerShell Direct. Without a key this is a read-only preflight.
+function Invoke-ArcWindowsActivation {
+    param([ValidateSet('LAB-W16-01','LAB-W16-03')][string]$Name, [Security.SecureString]$ProductKey)
+    $ErrorActionPreference = 'Stop'
+    function Get-WindowsProduct {
+        $products = @(Get-CimInstance SoftwareLicensingProduct -Filter "ApplicationID='55c92734-d682-4d71-983e-d6ec3f16059f' AND PartialProductKey IS NOT NULL AND LicenseIsAddon=FALSE")
+        if ($products.Count -ne 1 -or $null -eq $products[0].LicenseStatus) { throw 'Cannot identify one Windows base license.' }
+        $products[0]
+    }
+    function Invoke-LicensingMethod {
+        param($Instance,[string]$Method,[hashtable]$Parameters = @{})
+        try {
+            $result = Invoke-CimMethod -InputObject $Instance -MethodName $Method -Arguments $Parameters
+        }
+        catch [Microsoft.Management.Infrastructure.CimException] {
+            throw ('Windows {0} failed (HRESULT 0x{1:X8}). Check the guest Software Protection logs.' -f $Method,$_.Exception.HResult)
+        }
+        if ($null -eq $result.ReturnValue) { throw "Windows $Method returned no result." }
+        if ($result.ReturnValue -ne 0) { throw ('Windows {0} failed (0x{1:X8}).' -f $Method,$result.ReturnValue) }
+    }
+
+    $os = Get-CimInstance Win32_OperatingSystem
+    if ($os.CSName -ne $Name -or $os.BuildNumber -ne '14393' -or $os.OperatingSystemSKU -ne 8) {
+        throw "Expected $Name running non-evaluation Windows Server 2016 Datacenter."
+    }
+    $product = Get-WindowsProduct
+    if ($product.LicenseStatus -ne 1 -and $null -ne $ProductKey) {
+        if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending') {
+            throw 'Servicing restart pending. No product key installed.'
+        }
+        $service = Get-CimInstance SoftwareLicensingService
+        try {
+            $text = [pscredential]::new('Windows',$ProductKey).GetNetworkCredential().Password.Trim().ToUpperInvariant()
+            if (-not [regex]::IsMatch($text,'\A[A-Z0-9]{5}(-[A-Z0-9]{5}){4}\z')) { throw 'Expected one product key in five groups of five characters.' }
+            $suffix = $text.Split('-')[-1]
+            Invoke-LicensingMethod $service InstallProductKey @{ ProductKey = $text }
+        }
+        finally { $text = $null }
+        Invoke-LicensingMethod $service RefreshLicenseStatus
+        $product = Get-WindowsProduct
+        if ($product.ProductKeyChannel -ne 'Retail' -or $product.PartialProductKey -ne $suffix) {
+            throw 'The installed Windows key did not match the requested retail channel and key suffix. Activation stopped.'
+        }
+        if ($product.LicenseStatus -ne 1) {
+            Invoke-LicensingMethod $product Activate
+            Invoke-LicensingMethod $service RefreshLicenseStatus
+            $product = Get-WindowsProduct
+        }
+        if ($product.LicenseStatus -ne 1 -or $product.ProductKeyChannel -ne 'Retail' -or $product.PartialProductKey -ne $suffix) {
+            throw "Retail activation not confirmed (LicenseStatus=$($product.LicenseStatus)). Check Windows licensing on $Name."
+        }
+    }
+    @{ LicenseStatus = $product.LicenseStatus; Channel = $product.ProductKeyChannel }
+}
+
 function Write-ArcEvidence {
     param([string]$Directory, [string]$Server, [string]$Check,
         [ValidateSet('PASS','FAIL','PENDING')][string]$Result, $Detail)

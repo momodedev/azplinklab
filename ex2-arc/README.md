@@ -108,6 +108,65 @@ onboarding policy and scheduled task. `Scan` detects updates without installing
 them. Check `Sync` for a recent successful report from `lab-w16-03.csc-lab.test`.
 Do not use `Wave` to provision the VM: that step starts Arc rollout.
 
+## Convert evaluation guests to Datacenter (ESU eligibility)
+
+Arc reports Server 2016 **Evaluation** as ESU `Ineligible`
+(`azcmagent show`: `OSNotEligible`, `InvalidProductType`; ARM `productType` 80).
+`Edition` targets only the two Arc member servers below. On an eligible
+evaluation image it changes the edition to Windows Server 2016 Datacenter with
+[DISM /Set-Edition](https://learn.microsoft.com/windows-server/get-started/upgrade-conversion-options)
+and the public [KMS client setup key](https://learn.microsoft.com/windows-server/get-started/kms-client-activation-keys)
+(`EditionKey` in `ArcLab.psd1`). This is **not Windows activation**. Confirm
+license rights, Microsoft license terms (`/AcceptEula`) and a reboot window
+before converting. Run it one guest at a time:
+
+```powershell
+.\Invoke-ArcLabRemote.ps1 -Step Edition -GuestName LAB-W16-01
+.\Invoke-ArcLabRemote.ps1 -Step Edition -GuestName LAB-W16-03
+```
+
+The step refuses pending servicing and checks the DISM target before conversion.
+On the 14393.693 refresh image, missing Datacenter license text caused DISM
+error 1168 (`ThreadSkuInstallEula`, `0x80070490`) after package changes.
+The script now stops before that operation. Service the image through supported
+Windows servicing or use licensed installation media. Do not edit WinSxS.
+
+Conversion creates a `CSC pre-edition <UTC time>` Hyper-V checkpoint, runs
+DISM, restarts, then verifies SKU 8, the KMS client key, domain trust and Arc.
+If DISM fails or the host stops during conversion, inspect the guest and the
+specific rollback checkpoint before restarting. Restoring a checkpoint loses
+subsequent changes. Retire it after validation according to lab policy.
+
+On an already converted guest the step only verifies, with no restart or key
+change. `PASS` confirms edition and health checks, **not activation**. Check
+`slmgr.vbs /xpr` for activation. The public key needs an authorized volume
+activation service. Never put private product keys in the toolkit. `PENDING`
+means the agent did not report `Inactive` or `Active` for ESU. Check the
+machine's eligibility separately in Azure. The step does not assign ESU licenses.
+
+## Activate Windows privately on m2
+
+After conversion, use **elevated Windows PowerShell on m2**, not Azure Run
+Command or the workstation. Use only the Windows Server 2016 Datacenter retail
+license assigned to each VM. Run one command at a time:
+
+```powershell
+Set-Location D:\CSC-ArcLab\ex2-arc
+.\Invoke-ArcLab.ps1 -Step Activate -GuestName LAB-W16-01
+.\Invoke-ArcLab.ps1 -Step Activate -GuestName LAB-W16-03
+```
+
+`Activate` checks Windows licensing before prompting and again before making
+changes. It skips licensed guests. Enter one assigned key at the masked prompt
+(blank cancels), never in the command line, chat or configuration. PowerShell
+Direct passes the secure input to the named guest. The Windows licensing
+provider installs the key **in place of the current key** and activates Windows
+online. The toolkit does not save the private key or link an ESU license.
+
+Look for `LicenseStatus=1 (Licensed)` on both guests. If activation fails, the
+installed key may already have changed. Check the reported error and Windows
+Software Protection events before retrying. Do not cycle through keys.
+
 ## Guest access on m2
 
 In **elevated Windows PowerShell on m2**, not on the workstation, select one
@@ -172,6 +231,23 @@ for the operator to reconcile. Never send credentials or sign-in codes in chat.
   task or applied onboarding GPO. The Azure resource group had no registration
   for this guest. Windows evaluation activation was left to the operator;
   the initial activation grace period was approximately 10 days at deployment.
+
+## Verified edition conversion on m2 (2026-12-29 UTC)
+
+- `Edition PASS` for LAB-W16-03 at 02:35 UTC and LAB-W16-01 at 02:42 UTC;
+  DISM exit 3010, "The operation completed successfully". Both now report
+  Windows Server 2016 Datacenter, SKU 8, build 14393.693, with `WLMS` removed,
+  `DISM /ScanHealth` clean, and the domain trust and WSUS policy intact.
+- Windows is **not activated**: `Volume:GVLK`, license status 5
+  (Notification). No KMS host was configured or discovered in lab DNS.
+- ARM reports `productType` 8, `serverType` Datacenter and ESU `Eligible`;
+  `azcmagent show` reports ESU `Inactive`. No ESU license was linked.
+- Earlier attempts failed with 1168 and were rolled back. The successful lab
+  runs temporarily staged Datacenter license text in WinSxS. This nonstandard
+  workaround was removed from the toolkit; the preflight now blocks the
+  incomplete evaluation image. Checkpoints `CSC pre-edition 2026-12-28 1318 UTC` (LAB-W16-01) and
+  `CSC pre-edition 2026-12-29 0231 UTC` (LAB-W16-03) are kept for rollback.
+  LAB-W16-02 remains Evaluation.
 
 ## Experiments
 

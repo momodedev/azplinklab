@@ -2,8 +2,9 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('Inventory','Preflight','Media','Guests','Domain','Wsus','Sync','Scan','Baseline','Agent','Verify','Negative','Private','PrivateFailure','Exclude','Wave','DisableGpo','Cloud','Install','Stage','Report')]
+    [ValidateSet('Inventory','Preflight','Media','Guests','Domain','Wsus','Sync','Scan','Baseline','Agent','Verify','Negative','Private','PrivateFailure','Exclude','Wave','DisableGpo','Cloud','Install','Edition','Stage','Report')]
     [string]$Step,
+    [ValidateSet('LAB-W16-01','LAB-W16-03')][string]$GuestName,
     [switch]$StartHost,
     [switch]$IncludeWave,
     [switch]$ExcludedOnly,
@@ -15,6 +16,7 @@ $ErrorActionPreference = 'Stop'
 if ($ExcludedOnly -and ($IncludeWave -or $Step -notin 'Preflight','Guests','Domain','Baseline','Scan')) {
     throw 'Use -ExcludedOnly without -IncludeWave for Preflight, Guests, Domain, Baseline or Scan only.'
 }
+if (($Step -eq 'Edition') -ne [bool]$GuestName) { throw 'Use -GuestName with -Step Edition only.' }
 Import-Module "$PSScriptRoot\ArcLab.psm1" -Force
 $config = Import-PowerShellDataFile "$PSScriptRoot\ArcLab.psd1"
 $target = @('--resource-group',$config.ResourceGroup,'--name',$config.HostName)
@@ -89,7 +91,7 @@ Add-Type -AssemblyName System.IO.Compression,System.IO.Compression.FileSystem
 $stream = New-Object IO.MemoryStream
 $zip = [IO.Compression.ZipArchive]::new($stream,'Create',$true)
 try {
-    foreach ($file in 'ArcLab.psd1','ArcLab.psm1','Invoke-ArcLab.ps1','New-ArcGuests.ps1','Set-ArcDomain.ps1','Set-ArcWsus.ps1','Connect-ArcPilot.ps1','Test-ArcLab.ps1','unattend.xml') {
+    foreach ($file in 'ArcLab.psd1','ArcLab.psm1','Invoke-ArcLab.ps1','New-ArcGuests.ps1','Set-ArcDomain.ps1','Set-ArcWsus.ps1','Set-ArcEdition.ps1','Connect-ArcPilot.ps1','Test-ArcLab.ps1','unattend.xml') {
         [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,"$PSScriptRoot\$file",$file)
     }
 }
@@ -108,6 +110,7 @@ try {
         [IO.Compression.ZipFile]::ExtractToDirectory($zipFile,$folder)
         $options = @{ Step = '__STEP__'; IncludeWave = $__WAVE__; ExcludedOnly = $__EXCLUDED__; PilotOnly = $__PILOT__ }
         if ('__KB__') { $options.ApprovedKB = '__KB__' }
+        if ('__GUEST__') { $options.GuestName = '__GUEST__' }
         & "$folder\Invoke-ArcLab.ps1" @options
     }
     finally {
@@ -121,7 +124,7 @@ try {
 }
 catch { Write-Output "$($_.Exception.Message) $($_.ScriptStackTrace)"; 'CSC-ARC-RESULT FAILED'; exit 1 }
 '@
-$bootstrap = $bootstrap.Replace('__STEP__',$Step).Replace('__WAVE__',$IncludeWave.ToString()).Replace('__EXCLUDED__',$ExcludedOnly.ToString()).Replace('__PILOT__',$PilotOnly.ToString()).Replace('__KB__',$ApprovedKB).Replace('__PAYLOAD__',$payload)
+$bootstrap = $bootstrap.Replace('__STEP__',$Step).Replace('__WAVE__',$IncludeWave.ToString()).Replace('__EXCLUDED__',$ExcludedOnly.ToString()).Replace('__PILOT__',$PilotOnly.ToString()).Replace('__KB__',$ApprovedKB).Replace('__GUEST__',$GuestName).Replace('__PAYLOAD__',$payload)
 $temp = [IO.Path]::GetTempFileName()
 try {
     [IO.File]::WriteAllText($temp,$bootstrap)
